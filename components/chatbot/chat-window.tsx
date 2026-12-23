@@ -96,7 +96,7 @@ export function ChatWindow({
 
   const suggestionPrompts = [
     "What are the latest guidelines for hypertension management?",
-    "Summarize evidence for SGLT2 inhibitors in heart failure.",
+    "Summarise the evidence for SGLT2 inhibitors in heart failure.",
     "Differential diagnosis for chronic fatigue in adults.",
     "First-line antibiotics for community-acquired pneumonia.",
   ];
@@ -120,9 +120,9 @@ export function ChatWindow({
           </div>
         ) : messages.length === 0 ? (
           // Empty state — centered welcome with prompt suggestions
-          <div className="h-full flex flex-col items-center justify-center px-6">
+          <div className="min-h-full flex flex-col items-center justify-center px-6 py-6">
             <div className="w-full max-w-2xl text-center">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-neuro-primary to-neuro-primary-dark flex items-center justify-center mx-auto mb-5 shadow-lg shadow-neuro-primary/20">
+              <div className="w-14 h-14 rounded-2xl bg-neuro-primary flex items-center justify-center mx-auto mb-5">
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-2 tracking-tight">
@@ -140,7 +140,7 @@ export function ChatWindow({
                 )}
               </h2>
               <p className="text-sm text-muted-foreground mb-8">
-                How can I help you today? Ask about clinical guidelines, differentials, drug interactions, or recent evidence.
+                How can I help you today? Ask about clinical guidelines, differentials, drug interactions or recent evidence.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
@@ -171,7 +171,7 @@ export function ChatWindow({
               */}
               {isLoading && !awaitingAssistant && (
                 <div className="flex gap-3 py-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-neuro-primary to-neuro-primary-dark flex items-center justify-center">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-neuro-primary flex items-center justify-center">
                     <Sparkles className="w-3.5 h-3.5 text-white" />
                   </div>
                   <div className="flex items-center gap-1 pt-2">
@@ -197,7 +197,7 @@ export function ChatWindow({
 
       {/* Floating input — pinned to bottom, same max-width as messages */}
       {showInput && (
-        <div className="shrink-0 bg-gradient-to-t from-background via-background to-background/0 pb-3 pt-2">
+        <div className="shrink-0 bg-background pb-3 pt-2">
           <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
             <ChatInput
               onSend={onSendMessage}

@@ -32,7 +32,7 @@ export function ThemeToggle({ className, size = 14 }: ThemeToggleProps) {
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
         "inline-flex items-center justify-center rounded-md transition-colors",
-        "text-[#525252] hover:bg-black/5 hover:text-[#212121]",
+        "text-[#3b4d55] hover:bg-black/5 hover:text-[#10232b]",
         "dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white",
         className
       )}

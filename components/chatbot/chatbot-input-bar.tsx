@@ -66,7 +66,7 @@ export function ChatbotInputBar({
       <div className="max-w-7xl mx-auto px-4 py-3">
         <form onSubmit={handleSend} className="flex items-center gap-3">
           {/* Avatar */}
-          <div className="flex-shrink-0 w-10 h-10 rounded-full overflow-hidden relative bg-gradient-to-br from-purple-400 to-purple-600">
+          <div className="flex-shrink-0 w-10 h-10 rounded-full overflow-hidden relative bg-neuro-primary">
             <Image
               src="/assets/icons/Memoji Boys 2-21.png"
               alt="User Avatar"

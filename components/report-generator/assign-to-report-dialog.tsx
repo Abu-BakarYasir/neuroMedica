@@ -147,7 +147,7 @@ export function AssignToReportDialog({
     // Default title from the section being added.
     const peek = build();
     setSectionTitle(peek.title);
-    setNewTitle(`${peek.title} — ${resolved.name} — ${fmtDate(new Date().toISOString())}`);
+    setNewTitle(`${peek.title}, ${resolved.name}, ${fmtDate(new Date().toISOString())}`);
 
     setLoadingReports(true);
     try {
@@ -263,7 +263,7 @@ export function AssignToReportDialog({
                     <p className="text-sm text-muted-foreground py-10 text-center">
                       {query
                         ? "No patients match that search."
-                        : "No patients yet — create one below."}
+                        : "No patients yet. Create one below."}
                     </p>
                   ) : (
                     <ul className="space-y-1.5 py-1">
@@ -333,7 +333,7 @@ export function AssignToReportDialog({
                     id="np-name"
                     value={npName}
                     onChange={(e) => setNpName(e.target.value)}
-                    placeholder="Jane Doe"
+                    placeholder="Full name"
                     autoFocus
                   />
                 </div>
@@ -378,7 +378,7 @@ export function AssignToReportDialog({
                     inputMode="tel"
                     value={npPhone}
                     onChange={(e) => setNpPhone(e.target.value)}
-                    placeholder="+1 555 123 4567"
+                    placeholder="With country code"
                   />
                 </div>
                 <div className="flex justify-between items-center pt-2 border-t border-border">
@@ -433,7 +433,7 @@ export function AssignToReportDialog({
                 name="destination"
                 checked={destination === "new"}
                 onChange={() => setDestination("new")}
-                className="mt-1 accent-[var(--neuro-primary,#F47325)]"
+                className="mt-1 accent-[var(--neuro-primary,#c9430f)]"
               />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
@@ -474,7 +474,7 @@ export function AssignToReportDialog({
                           name="destination"
                           checked={destination === r.id}
                           onChange={() => setDestination(r.id)}
-                          className="mt-1 accent-[var(--neuro-primary,#F47325)]"
+                          className="mt-1 accent-[var(--neuro-primary,#c9430f)]"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5 text-sm font-medium text-foreground truncate">

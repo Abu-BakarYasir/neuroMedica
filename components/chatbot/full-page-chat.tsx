@@ -6,8 +6,16 @@ import { ChatSidebar } from "./chat-sidebar";
 import { useConversations } from "@/lib/chatbot/use-conversations";
 import { useChat } from "@/lib/chatbot/hooks";
 
+const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
+
 export function FullPageChat() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  // On a phone the list covers the conversation, so it starts closed.
+  useEffect(() => {
+    if (isPhone()) setSidebarOpen(false);
+  }, []);
+
   const conversations = useConversations();
 
   // Queue a message to send after conversation creation
@@ -52,11 +60,13 @@ export function FullPageChat() {
   }, [conversations.activeId, chat.isLoadingHistory]);
 
   const handleNewChat = useCallback(async () => {
+    if (isPhone()) setSidebarOpen(false);
     await conversations.create();
   }, [conversations]);
 
   const handleSelectConversation = useCallback(
     (id: string) => {
+      if (isPhone()) setSidebarOpen(false);
       conversations.select(id);
     },
     [conversations]
@@ -79,7 +89,7 @@ export function FullPageChat() {
     <div className="flex h-screen bg-background text-foreground">
       {/* Sidebar */}
       {sidebarOpen && (
-        <div className="w-[260px] shrink-0 h-full">
+        <div className="fixed inset-0 z-30 h-full md:static md:w-[260px] md:shrink-0">
           <ChatSidebar
             conversations={conversations.conversations}
             activeId={conversations.activeId}

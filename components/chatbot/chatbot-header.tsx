@@ -1,5 +1,6 @@
 "use client";
 
+import { NeuroMedicaMark } from "@/components/neuromedica-logo";
 import Link from "next/link";
 import { PanelLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,22 +40,13 @@ export function ChatbotHeader({ onToggleSidebar }: ChatbotHeaderProps) {
       <div className="flex items-center gap-2.5">
         <div className="flex flex-col items-end leading-tight">
           <div className="flex items-center gap-1.5">
-            <h3 className="text-sm font-semibold text-foreground">
-              Med Assistant
-            </h3>
-            <span className="text-[10px] font-medium uppercase tracking-wide bg-muted text-muted-foreground px-1.5 py-0.5 rounded">
-              AI
-            </span>
+            <h3 className="text-sm font-semibold text-foreground">AI assistant</h3>
           </div>
           <p className="text-[11px] text-muted-foreground hidden sm:block">
-            Evidence-aware clinical assistant
+            Check important answers against the source
           </p>
         </div>
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-neuro-primary/25 to-neuro-primary/10 flex items-center justify-center ring-1 ring-neuro-primary/20">
-          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-neuro-primary to-neuro-primary-dark flex items-center justify-center">
-            <span className="text-white text-[11px] font-semibold">MA</span>
-          </div>
-        </div>
+        <NeuroMedicaMark size={26} />
       </div>
     </header>
   );

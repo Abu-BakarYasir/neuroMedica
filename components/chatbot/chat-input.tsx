@@ -310,7 +310,7 @@ export function ChatInput({
           value={message}
           onChange={(e) => handleMessageChange(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Message Med Assistant…  (type /patient to attach a patient)"
+          placeholder="Ask, or type /patient to attach one"
           disabled={isLoading || disabled}
           rows={1}
           className={cn(
@@ -348,7 +348,7 @@ export function ChatInput({
             onClick={() => onUseRagChange(!useRag)}
             disabled={isLoading || disabled}
             className={cn(
-              "inline-flex items-center gap-1.5 text-[11px] font-medium rounded-full px-2.5 py-1 border transition-colors",
+              "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-[11px] font-medium rounded-full px-2.5 py-1 border transition-colors",
               useRag
                 ? "bg-neuro-primary/10 text-neuro-primary border-neuro-primary/30"
                 : "bg-transparent text-muted-foreground border-border hover:border-neuro-primary/30 hover:text-foreground"
@@ -368,7 +368,7 @@ export function ChatInput({
           <span />
         )}
         <p className="text-[10px] text-muted-foreground hidden sm:block">
-          Med Assistant can make mistakes. Verify important information.
+          The assistant can make mistakes. Check important information.
         </p>
       </div>
 

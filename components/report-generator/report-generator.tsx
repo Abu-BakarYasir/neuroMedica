@@ -1,5 +1,6 @@
 "use client";
 
+import { buildDisplayName } from "@/lib/auth/user-display";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   FileText,
@@ -82,7 +83,7 @@ export function ReportGenerator() {
       setReports([]);
       setSavedNote(
         e instanceof Error && /reports/.test(e.message)
-          ? "Saved reports are unavailable — the reports table hasn't been created yet."
+          ? "Saved reports are unavailable at the moment."
           : e instanceof Error
             ? e.message
             : "Could not load saved reports.",
@@ -95,7 +96,7 @@ export function ReportGenerator() {
     listUnifiedPatients().then(setPatients).catch(() => {});
     createClient()
       .auth.getUser()
-      .then(({ data }) => setDoctorName(data.user?.email ?? null))
+      .then(({ data }) => setDoctorName(data.user ? buildDisplayName(data.user) : null))
       .catch(() => {});
   }, [loadReports]);
 
@@ -199,13 +200,13 @@ export function ReportGenerator() {
         {error && <ErrorBox text={error} />}
 
         <div className="mt-2">
-          <h2 className="text-[15px] font-semibold text-[#212121] mb-3">Saved reports</h2>
+          <h2 className="text-[15px] font-semibold text-[#10232b] mb-3">Saved reports</h2>
           {savedNote ? (
             <div className="rounded-[12px] border border-amber-200 bg-amber-50 p-3 text-[12px] text-amber-800">
               {savedNote}
             </div>
           ) : reports.length === 0 ? (
-            <div className="rounded-[12px] border border-dashed border-[#E5E5E5] bg-[#FAFAFA] p-8 text-center text-[12px] text-[#767676]">
+            <div className="rounded-[12px] border border-dashed border-[#E5E5E5] bg-[#f5f8f9] p-8 text-center text-[12px] text-[#5d6f77]">
               No reports yet. Run an analysis in ECG, Chest X-ray, Medical Q&amp;A, or
               Symptom Explorer and click <strong>Add to report</strong> to assign it to a
               patient.
@@ -215,16 +216,16 @@ export function ReportGenerator() {
               {reports.map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center gap-3 rounded-[12px] border border-[#EDEDED] bg-white p-3 hover:border-neuro-primary/40 transition-colors"
+                  className="flex items-center gap-3 rounded-[12px] border border-[#dfe6e9] bg-white p-3 hover:border-neuro-primary/40 transition-colors"
                 >
                   <div className="h-9 w-9 rounded-[10px] bg-neuro-primary/10 text-neuro-primary flex items-center justify-center flex-shrink-0">
                     <FileText className="h-4 w-4" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-[13px] font-medium text-[#212121] truncate">
+                    <div className="text-[13px] font-medium text-[#10232b] truncate">
                       {r.title}
                     </div>
-                    <div className="text-[11px] text-[#767676] flex items-center gap-1.5 flex-wrap">
+                    <div className="text-[11px] text-[#5d6f77] flex items-center gap-1.5 flex-wrap">
                       {r.patient_name && (
                         <span className="inline-flex items-center gap-1">
                           <User className="h-3 w-3" />
@@ -297,7 +298,7 @@ export function ReportGenerator() {
         <div className="space-y-4 lg:sticky lg:top-2 lg:self-start">
           <div className="rounded-[14px] border border-[#E5E5E5] bg-white p-4 space-y-3">
             <div>
-              <label className="text-[12px] text-[#525252] mb-1 block">Report title</label>
+              <label className="text-[12px] text-[#3b4d55] mb-1 block">Report title</label>
               <Input
                 value={editTitle}
                 onChange={(e) => {
@@ -307,7 +308,7 @@ export function ReportGenerator() {
               />
             </div>
             <div>
-              <label className="text-[12px] text-[#525252] mb-1 block">
+              <label className="text-[12px] text-[#3b4d55] mb-1 block">
                 Impression / conclusion
               </label>
               <textarea
@@ -317,34 +318,34 @@ export function ReportGenerator() {
                   setDirty(true);
                 }}
                 rows={5}
-                placeholder="Summarize the impression, plan, or follow-up…"
+                placeholder="Summarise the impression, plan, or follow-up…"
                 className="w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neuro-primary/30"
               />
             </div>
-            <div className="text-[11px] text-[#767676] flex items-center gap-1.5">
+            <div className="text-[11px] text-[#5d6f77] flex items-center gap-1.5">
               <User className="h-3.5 w-3.5" />
               {resolvedPatient.name || "Unassigned"}
             </div>
           </div>
 
           <div className="rounded-[14px] border border-[#E5E5E5] bg-white p-4">
-            <div className="text-[12px] text-[#525252] mb-2">
+            <div className="text-[12px] text-[#3b4d55] mb-2">
               Sections ({editItems.length})
             </div>
             {editItems.length === 0 ? (
-              <p className="text-[12px] text-[#767676]">No sections.</p>
+              <p className="text-[12px] text-[#5d6f77]">No sections.</p>
             ) : (
               <div className="space-y-2">
                 {editItems.map((it, idx) => (
                   <div
                     key={it.id}
-                    className="flex items-start gap-2 rounded-[10px] border border-[#EDEDED] bg-white p-2.5"
+                    className="flex items-start gap-2 rounded-[10px] border border-[#dfe6e9] bg-white p-2.5"
                   >
                     <span className="text-[9px] uppercase tracking-wide font-semibold text-neuro-primary bg-neuro-primary/10 rounded px-1.5 py-0.5 mt-0.5 flex-shrink-0">
                       {KIND_LABEL[it.kind]}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[12px] font-medium text-[#212121] truncate">
+                      <div className="text-[12px] font-medium text-[#10232b] truncate">
                         {it.title}
                       </div>
                     </div>
@@ -403,12 +404,12 @@ export function ReportGenerator() {
 function Header() {
   return (
     <div className="mb-6 flex items-start gap-3">
-      <div className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-neuro-primary/15 to-neuro-primary/5 flex items-center justify-center flex-shrink-0">
+      <div className="w-11 h-11 rounded-[12px] bg-neuro-primary/10 flex items-center justify-center flex-shrink-0">
         <FileText className="h-5 w-5 text-neuro-primary" />
       </div>
       <div>
-        <h1 className="text-xl sm:text-2xl font-semibold text-[#212121]">Report Generator</h1>
-        <p className="text-[13px] text-[#525252] mt-0.5">
+        <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-[#10232b]">Report Generator</h1>
+        <p className="text-[13px] text-[#3b4d55] mt-0.5">
           View, edit, and export the reports you&apos;ve assigned to patients. Add results
           from ECG, Chest X-ray, Medical Q&amp;A, and Symptom Explorer using
           <strong> Add to report</strong>.
@@ -445,7 +446,7 @@ function IconBtn({
       title={label}
       onClick={onClick}
       disabled={disabled}
-      className="p-1.5 rounded-md text-[#767676] hover:bg-[#F2F2F2] disabled:opacity-30"
+      className="p-1.5 rounded-md text-[#5d6f77] hover:bg-[#e9eff1] disabled:opacity-30"
     >
       {children}
     </button>

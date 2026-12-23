@@ -21,7 +21,7 @@ export default function EcgSignalAnalysisPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center justify-center h-full text-sm text-[#525252]">
+        <div className="flex items-center justify-center h-full text-sm text-[#3b4d55]">
           Loading…
         </div>
       }

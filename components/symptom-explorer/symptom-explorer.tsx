@@ -115,16 +115,15 @@ export function SymptomExplorer() {
     <div className="w-full max-w-[1100px] mx-auto px-2 pb-10">
       {/* Header */}
       <div className="mb-6 flex items-start gap-3">
-        <div className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-neuro-primary/15 to-neuro-primary/5 flex items-center justify-center flex-shrink-0">
+        <div className="w-11 h-11 rounded-[12px] bg-neuro-primary/10 flex items-center justify-center flex-shrink-0">
           <Stethoscope className="h-5 w-5 text-neuro-primary" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-foreground">
             Symptom Explorer
           </h1>
           <p className="text-[13px] text-muted-foreground mt-0.5">
-            Enter presenting symptoms to get an evidence-grounded differential
-            diagnosis with citations.
+            Enter the presenting symptoms for a ranked differential with references.
           </p>
         </div>
       </div>
@@ -288,7 +287,7 @@ function Results({
       {/* Prose fallback (model didn't return structured JSON) */}
       {result && !result.structured && (
         <div className="rounded-[12px] border border-amber-200 bg-amber-50 p-3 text-[12px] text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
-          Showing a narrative summary — a structured differential wasn&apos;t available
+          Showing a written summary, because a structured differential wasn&apos;t available
           for this query.
         </div>
       )}
@@ -319,7 +318,7 @@ function Results({
         <div className="flex items-center gap-3 rounded-[14px] border border-border bg-card p-6 text-[13px] text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin text-neuro-primary" />
           Found {meta.citations.length} source
-          {meta.citations.length === 1 ? "" : "s"} — composing the differential…
+          {meta.citations.length === 1 ? "" : "s"}. Writing the differential…
         </div>
       )}
 

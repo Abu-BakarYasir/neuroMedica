@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { safeNextPath } from "@/lib/auth/safe-next";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
@@ -14,7 +15,7 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   // Where to send the user once they're authenticated.
-  const next = searchParams.get("next") ?? "/protected/doctors";
+  const next = safeNextPath(searchParams.get("next"), "/protected/doctors");
 
   // Surface provider-side errors (e.g. user denied consent) on the error page.
   const oauthError = searchParams.get("error_description") ?? searchParams.get("error");

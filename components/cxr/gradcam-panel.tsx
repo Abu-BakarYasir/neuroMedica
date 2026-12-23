@@ -58,7 +58,7 @@ export function GradCamPanel({ file }: GradCamPanelProps) {
   return (
     <div className="mt-6 rounded-[16px] border border-border bg-card p-5 shadow-[0px_3px_16px_0px_rgba(30,37,75,0.02)]">
       <div className="flex items-start gap-3 mb-4">
-        <div className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-neuro-primary/15 to-neuro-primary/5 flex items-center justify-center flex-shrink-0">
+        <div className="w-9 h-9 rounded-[10px] bg-neuro-primary/10 flex items-center justify-center flex-shrink-0">
           <ScanEye className="h-4 w-4 text-neuro-primary" />
         </div>
         <div>

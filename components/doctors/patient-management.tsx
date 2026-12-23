@@ -2,11 +2,9 @@
 
 import { downscaleImage } from "@/lib/upload/shrink-image";
 import { useState, useEffect, useMemo, useCallback } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { patientManagementContent } from "@/lib/doctor-content";
 import { Plus, UploadCloud, Loader2, FileText, Search, User, Trash2, UserPlus, Check } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
@@ -45,24 +43,6 @@ const SCAN_STAGES = [
   "Finalizing results…",
 ];
 
-function TrendIcon({ trend }: { trend: "up" | "down" | "neutral" }) {
-  const iconMap = {
-    up: "/assets/icons/green.svg",
-    down: "/assets/icons/red.svg",
-    neutral: "/assets/icons/trend-neutral-blue.svg",
-  };
-
-  return (
-    <Image
-      src={iconMap[trend]}
-      alt={`${trend} trend`}
-      width={16}
-      height={16}
-      className="object-contain"
-    />
-  );
-}
-
 export function PatientManagement() {
   const supabase = useMemo(() => createClient(), []);
 
@@ -100,9 +80,7 @@ export function PatientManagement() {
       } else {
         // Fallback for development if auth isn't fully integrated yet
         console.warn("No authenticated user found. Ensure doctors are logged in.");
-        // Uncomment the line below to test UI without logging in:
-        // setDoctorId("dev-test-doctor-id"); 
-      }
+}
     };
     fetchUser();
   }, [supabase]);
@@ -202,17 +180,6 @@ export function PatientManagement() {
     return names.size;
   }, [manualPatients, savedPatients]);
 
-  const activePatientsCount = useMemo(() => {
-    const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
-    const rxActive = savedPatients.filter(
-      (p) => new Date(p.created_at).getTime() >= cutoff
-    ).length;
-    const manualActive = manualPatients.filter(
-      (p) => new Date(p.created_at).getTime() >= cutoff
-    ).length;
-    return rxActive + manualActive;
-  }, [savedPatients, manualPatients]);
-
   const newThisMonthCount = useMemo(() => {
     const now = new Date();
     const thisMonth = (iso: string) => {
@@ -227,12 +194,11 @@ export function PatientManagement() {
     );
   }, [savedPatients, manualPatients]);
 
-  const getStatDisplayValue = (label: string, fallback: number) => {
-    if (label === "Total Patients") return totalPatientsCount;
-    if (label === "Active Patients") return activePatientsCount;
-    if (label === "New This Month") return newThisMonthCount;
-    return fallback;
-  };
+  const stats = [
+    { label: "Patients", value: totalPatientsCount },
+    { label: "Prescriptions scanned", value: savedPatients.length },
+    { label: "Records added this month", value: newThisMonthCount },
+  ];
 
   const handleDeletePatient = async (e: React.MouseEvent, patient: { id: string; patient_name?: string }) => {
     e.stopPropagation();
@@ -534,13 +500,13 @@ export function PatientManagement() {
 
   return (
     <section id="prescription-ocr" className="mb-6 scroll-mt-24">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 mb-4">
         <div>
-          <h2 className="text-[18px] font-medium text-[#212121] dark:text-neutral-100 mb-2">
-            {patientManagementContent.title}
+          <h2 className="text-[18px] font-medium text-[#10232b] dark:text-neutral-100 mb-2">
+            Patients
           </h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
 
           <PatientFormDialog
             open={addManualOpen}
@@ -550,7 +516,7 @@ export function PatientManagement() {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 px-3 text-sm border border-[#EDEDED] dark:border-white/10 text-[#212121] dark:text-neutral-200 bg-white dark:bg-[hsl(var(--surface-elevated))] hover:bg-gray-50 dark:hover:bg-white/10 rounded-[10px] flex items-center gap-2 shadow-sm"
+                className="h-8 px-3 text-sm border border-[#dfe6e9] dark:border-white/10 text-[#10232b] dark:text-neutral-200 bg-white dark:bg-[hsl(var(--surface-elevated))] hover:bg-gray-50 dark:hover:bg-white/10 rounded-[10px] flex items-center gap-2 shadow-sm"
               >
                 <UserPlus className="h-4 w-4" />
                 <span className="font-normal">Add manually</span>
@@ -568,7 +534,7 @@ export function PatientManagement() {
             }}
           >
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 px-3 text-sm border border-[#EDEDED] dark:border-white/10 text-[#212121] dark:text-neutral-200 bg-white dark:bg-[hsl(var(--surface-elevated))] hover:bg-gray-50 dark:hover:bg-white/10 rounded-[10px] flex items-center gap-2 shadow-sm">
+              <Button variant="outline" size="sm" className="h-8 px-3 text-sm border border-[#dfe6e9] dark:border-white/10 text-[#10232b] dark:text-neutral-200 bg-white dark:bg-[hsl(var(--surface-elevated))] hover:bg-gray-50 dark:hover:bg-white/10 rounded-[10px] flex items-center gap-2 shadow-sm">
                 <Plus className="h-4 w-4"/>
                 <span className="font-normal">Scan prescription</span>
               </Button>
@@ -580,12 +546,12 @@ export function PatientManagement() {
               </DialogHeader>
 
               <div className="grid gap-4 py-4">
-                <div className="bg-blue-50/50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-100 dark:border-blue-800/40 mb-2">
-                  <h4 className="text-sm font-semibold text-blue-900 dark:text-blue-200 mb-1">
-                    🤖 AI Prescription Scanner
+                <div className="bg-neuro-primary/10 dark:bg-white/10 p-4 rounded-lg border border-neuro-primary/20 dark:border-white/10 mb-2">
+                  <h4 className="text-sm font-semibold text-neuro-primary dark:text-neutral-200 mb-1">
+                    Prescription scan
                   </h4>
-                  <p className="text-xs text-blue-700 dark:text-blue-300 mb-4">
-                    Upload a handwritten or printed prescription to automatically extract patient details and medications using NeuroMedica's Vision AI.
+                  <p className="text-xs text-neuro-primary dark:text-neutral-200 mb-4">
+                    Upload a photograph of a printed or handwritten prescription, then check every field before you save it.
                   </p>
                   
                   <div className="grid gap-3">
@@ -598,18 +564,18 @@ export function PatientManagement() {
                         onDrop={handleDrop}
                         className={`flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-6 text-center cursor-pointer transition-colors ${
                           isDragging
-                            ? "border-blue-500 bg-blue-50 dark:bg-blue-900/30"
-                            : "border-blue-200 dark:border-blue-800/50 bg-white dark:bg-[hsl(var(--surface-elevated))] hover:border-blue-400 dark:hover:border-blue-700"
+                            ? "border-neuro-primary bg-neuro-primary/10 dark:bg-white/10"
+                            : "border-neuro-primary/30 dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-elevated))] hover:border-neuro-primary/60 dark:hover:border-white/10"
                         }`}
                       >
-                        <UploadCloud className="h-6 w-6 text-blue-500 dark:text-blue-400" />
+                        <UploadCloud className="h-6 w-6 text-neuro-primary dark:text-neutral-200" />
                         {file ? (
-                          <span className="text-xs font-medium text-blue-700 dark:text-blue-300 break-all">
+                          <span className="text-xs font-medium text-neuro-primary dark:text-neutral-200 break-all">
                             {file.name}
                           </span>
                         ) : (
                           <span className="text-xs text-gray-500 dark:text-neutral-400">
-                            <span className="font-medium text-blue-600 dark:text-blue-400">Click to upload</span> or drag &amp; drop a prescription image
+                            <span className="font-medium text-neuro-primary dark:text-neutral-200">Click to upload</span> or drag &amp; drop a prescription image
                           </span>
                         )}
                         <Input
@@ -625,7 +591,7 @@ export function PatientManagement() {
                     <Button
                       onClick={handleScan}
                       disabled={isLoading || !doctorId}
-                      className="w-full mt-2 bg-blue-600 hover:bg-blue-700 text-white h-9"
+                      className="w-full mt-2 bg-neuro-primary hover:bg-neuro-primary-dark text-white h-9"
                     >
                       {isLoading ? (
                         <>
@@ -649,7 +615,7 @@ export function PatientManagement() {
                               i < scanStage
                                 ? "text-emerald-600 dark:text-emerald-400"
                                 : i === scanStage
-                                ? "text-blue-700 dark:text-blue-300 font-medium"
+                                ? "text-neuro-primary dark:text-neutral-200 font-medium"
                                 : "text-gray-400 dark:text-neutral-500"
                             }`}
                           >
@@ -711,7 +677,7 @@ export function PatientManagement() {
                           variant="outline"
                           size="sm"
                           onClick={addMedication}
-                          className="h-7 px-2 text-xs border border-[#EDEDED] dark:border-white/10 dark:text-neutral-200 dark:bg-[hsl(var(--surface-elevated))] flex items-center gap-1"
+                          className="h-7 px-2 text-xs border border-[#dfe6e9] dark:border-white/10 dark:text-neutral-200 dark:bg-[hsl(var(--surface-elevated))] flex items-center gap-1"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           Add medication
@@ -792,58 +758,28 @@ export function PatientManagement() {
 
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        {patientManagementContent.stats.map((stat, index) => (
-          <motion.div
-            key={stat.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-2xl border border-[#dfe6e9] dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-card))] p-5"
           >
-            <div
-              className="rounded-[13px] relative overflow-hidden p-4 border border-[#EDEDED] dark:border-white/10 bg-[#FCFCFC] dark:bg-[hsl(var(--surface-card))] shadow-sm dark:shadow-none"
-            >
-              <div
-                className="absolute inset-0 opacity-30 pointer-events-none"
-                style={{
-                  backgroundImage: "url(/assets/icons/Pattern.png)",
-                  backgroundRepeat: "repeat",
-                  backgroundSize: "auto",
-                }}
-              ></div>
-
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-4">
-                  <span className="text-[15px] font-medium text-[#212121] dark:text-neutral-100">
-                    {stat.label}
-                  </span>
-                  <Image src={stat.icon} alt={stat.label} width={24} height={24} className="object-contain"/>
-                </div>
-                <div className="space-y-1">
-                  <div className="text-[40px] font-bold leading-none text-[#212121] dark:text-neutral-100">
-                    {getStatDisplayValue(stat.label, stat.value)}
-                  </div>
-                  <div className="flex items-center gap-1 text-xs">
-                    <TrendIcon trend={stat.trend as "up" | "down" | "neutral"} />
-                    <span className="text-[#212121] dark:text-neutral-300">{stat.comparison}</span>
-                  </div>
-                </div>
-              </div>
+            <div className="text-sm text-[#3b4d55] dark:text-neutral-300">{stat.label}</div>
+            <div className="mt-3 font-serif text-4xl leading-none text-[#10232b] dark:text-neutral-100 tabular-nums">
+              {isFetching ? "–" : stat.value}
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
-      
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="bg-white dark:bg-[hsl(var(--surface-card))] rounded-xl border border-[#EDEDED] dark:border-white/10 overflow-hidden shadow-sm dark:shadow-none"
+        className="bg-white dark:bg-[hsl(var(--surface-card))] rounded-xl border border-[#dfe6e9] dark:border-white/10 overflow-hidden shadow-sm dark:shadow-none"
       >
-        <div className="px-5 py-4 border-b border-[#EDEDED] dark:border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-50/50 dark:bg-white/5">
+        <div className="px-5 py-4 border-b border-[#dfe6e9] dark:border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-50/50 dark:bg-white/5">
           <div className="flex items-center gap-2">
-            <h3 className="font-semibold text-[#212121] dark:text-neutral-100">Recent Patient Records</h3>
+            <h3 className="font-semibold text-[#10232b] dark:text-neutral-100">Recent Patient Records</h3>
             {isFetching && <Loader2 className="h-4 w-4 animate-spin text-gray-400 dark:text-neutral-500"/>}
           </div>
 
@@ -861,7 +797,7 @@ export function PatientManagement() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-white dark:bg-[hsl(var(--surface-card))] text-gray-500 dark:text-neutral-400 text-xs border-b border-[#EDEDED] dark:border-white/10">
+            <thead className="bg-white dark:bg-[hsl(var(--surface-card))] text-gray-500 dark:text-neutral-400 text-xs border-b border-[#dfe6e9] dark:border-white/10">
               <tr>
                 <th className="px-5 py-3 font-medium">Patient Name</th>
                 <th className="px-5 py-3 font-medium">Source</th>
@@ -870,7 +806,7 @@ export function PatientManagement() {
                 <th className="px-5 py-3 font-medium w-[100px] text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EDEDED] dark:divide-white/10">
+            <tbody className="divide-y divide-[#dfe6e9] dark:divide-white/10">
               {filteredPatients.length > 0 ? (
                 filteredPatients.map((row) => {
                   return (
@@ -881,14 +817,14 @@ export function PatientManagement() {
                           ? setSelectedPatient(row.raw)
                           : setSelectedManual(row.raw)
                       }
-                      className="transition-colors group hover:bg-blue-50/50 dark:hover:bg-white/5 cursor-pointer"
+                      className="transition-colors group hover:bg-neuro-primary/10 dark:hover:bg-white/5 cursor-pointer"
                     >
                       <td className="px-5 py-3 font-medium text-gray-900 dark:text-neutral-100">
                         <div className="flex items-center gap-2">
                           <div
                             className={`h-8 w-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors ${
                               row.kind === "rx"
-                                ? "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 group-hover:bg-blue-200 dark:group-hover:bg-blue-900/60"
+                                ? "bg-neuro-primary/10 dark:bg-white/10 text-neuro-primary dark:text-neutral-200 group-hover:bg-neuro-primary/10 dark:group-hover:bg-white/10"
                                 : "bg-neuro-primary/10 text-neuro-primary group-hover:bg-neuro-primary/20"
                             }`}
                           >
@@ -902,7 +838,7 @@ export function PatientManagement() {
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wide ${
                             row.kind === "manual"
                               ? "bg-neuro-primary/10 text-neuro-primary"
-                              : "bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
+                              : "bg-neuro-primary/10 dark:bg-white/10 text-neuro-primary dark:text-neutral-200"
                           }`}
                         >
                           {row.kind === "manual" ? "Manual" : "Prescription"}
@@ -914,7 +850,7 @@ export function PatientManagement() {
                       <td className="px-5 py-3">
                         {row.kind === "rx" ? (
                           <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-neutral-200">
-                            <FileText className="h-3 w-3 mr-1 text-blue-500 dark:text-blue-400" />
+                            <FileText className="h-3 w-3 mr-1 text-neuro-primary dark:text-neutral-200" />
                             {row.medications.length} prescribed
                           </span>
                         ) : (
@@ -986,7 +922,7 @@ export function PatientManagement() {
         <DialogContent className="sm:max-w-[600px] bg-white dark:bg-[hsl(var(--surface-card))]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 dark:text-neutral-100">
-              <User className="h-5 w-5 text-blue-600 dark:text-blue-400"/>
+              <User className="h-5 w-5 text-neuro-primary dark:text-neutral-200"/>
               Patient Record
             </DialogTitle>
           </DialogHeader>
@@ -1026,7 +962,7 @@ export function PatientManagement() {
                       {selectedPatient.medications && Array.isArray(selectedPatient.medications) && selectedPatient.medications.length > 0 ? (
                         selectedPatient.medications.map((med: any, idx: number) => (
                           <tr key={idx} className="bg-white dark:bg-[hsl(var(--surface-card))] hover:bg-gray-50 dark:hover:bg-white/5">
-                            <td className="px-4 py-3 font-medium text-blue-700 dark:text-blue-300">{med.medicine_name || "-"}</td>
+                            <td className="px-4 py-3 font-medium text-neuro-primary dark:text-neutral-200">{med.medicine_name || "-"}</td>
                             <td className="px-4 py-3 dark:text-neutral-300">{med.dosage || "-"}</td>
                             <td className="px-4 py-3 dark:text-neutral-300">{med.frequency || "-"}</td>
                           </tr>

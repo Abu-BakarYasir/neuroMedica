@@ -20,7 +20,7 @@ const EXAMPLE_QUESTIONS = [
   "What are the latest blood-pressure targets for hypertension?",
   "First-line antibiotics for community-acquired pneumonia?",
   "What are the contraindications for metformin?",
-  "Summarize the evidence for SGLT2 inhibitors in heart failure.",
+  "Summarise the evidence for SGLT2 inhibitors in heart failure.",
 ];
 
 function newId(): string {
@@ -139,14 +139,14 @@ export function MedicalQaViewer() {
     <div className="w-full max-w-[1100px] mx-auto px-2 pb-10">
       {/* Header */}
       <div className="mb-6 flex items-start gap-3">
-        <div className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-neuro-primary/15 to-neuro-primary/5 flex items-center justify-center flex-shrink-0">
+        <div className="w-11 h-11 rounded-[12px] bg-neuro-primary/10 flex items-center justify-center flex-shrink-0">
           <BookOpen className="h-5 w-5 text-neuro-primary" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">Medical Q&amp;A</h1>
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-foreground">Medical Q&amp;A</h1>
           <p className="text-[13px] text-muted-foreground mt-0.5">
-            Reference-grounded answers with citations from biomedical literature,
-            FDA labels, RxNorm, and clinical guidelines.
+            Answers with numbered references from PubMed, clinical guidelines, FDA
+            labels and RxNorm.
           </p>
         </div>
       </div>
@@ -159,7 +159,7 @@ export function MedicalQaViewer() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
           rows={3}
-          placeholder="Ask a clinical question — e.g. “What is the first-line treatment for type 2 diabetes?”"
+          placeholder="Ask a clinical question, such as “What is the first-line treatment for type 2 diabetes?”"
           className="w-full resize-none bg-transparent px-2 py-1.5 text-[14px] text-foreground placeholder:text-muted-foreground focus:outline-none"
           disabled={isStreaming}
         />

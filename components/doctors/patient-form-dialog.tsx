@@ -139,7 +139,7 @@ export function PatientFormDialog({
               id="patient-name"
               value={form.name}
               onChange={(e) => update("name", e.target.value)}
-              placeholder="Jane Doe"
+              placeholder="Full name"
               required
               autoFocus
             />
@@ -189,7 +189,7 @@ export function PatientFormDialog({
               inputMode="tel"
               value={form.phone ?? ""}
               onChange={(e) => update("phone", e.target.value)}
-              placeholder="+1 555 123 4567"
+              placeholder="With country code"
             />
           </div>
 

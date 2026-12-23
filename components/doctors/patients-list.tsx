@@ -96,14 +96,12 @@ export function PatientsList() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1
-            className="text-2xl font-semibold text-foreground mb-1"
-            style={{ letterSpacing: "1%" }}
+            className="font-serif text-3xl sm:text-4xl tracking-tight text-foreground mb-1"
           >
             Patients
           </h1>
           <p className="text-sm text-muted-foreground">
-            All your patients in one place — manually added and digitised from
-            prescriptions.
+            Everyone you have added by hand or from a scanned prescription.
           </p>
         </div>
         <PatientFormDialog

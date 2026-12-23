@@ -9,14 +9,14 @@ import type {
 } from "@/lib/report/types";
 
 const C = {
-  primary: "#F47325",
-  primarySoft: "#FEF0E8",
-  ink: "#1A1A1A",
-  body: "#374151",
-  muted: "#6B7280",
+  primary: "#c9430f",
+  primarySoft: "#FDEBE3",
+  ink: "#10232B",
+  body: "#3B4D55",
+  muted: "#5d6f77",
   faint: "#9CA3AF",
-  border: "#E5E7EB",
-  bg: "#F9FAFB",
+  border: "#DFE6E9",
+  bg: "#F5F8F9",
   danger: "#DC2626",
   dangerSoft: "#FEF2F2",
   ok: "#059669",
@@ -133,7 +133,7 @@ function EcgReportSection({ data }: { data: EcgReportData }) {
 
       <div>
         <div style={{ fontSize: 11, fontWeight: 700, color: C.ink, marginBottom: 6 }}>
-          Diagnostic superclass probabilities
+          Score for each diagnostic group
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
           {data.diagnoses.map((d) => (
@@ -160,7 +160,7 @@ function EcgReportSection({ data }: { data: EcgReportData }) {
         }}
       >
         {!data.reliable
-          ? "Image-based diagnosis — approximate and unverified. Confirm with WFDB or a clinician-read ECG."
+          ? "Read from an image: approximate and unverified. Confirm with WFDB or a clinician-read ECG."
           : abnormal
             ? "Abnormal diagnostic findings detected. Correlate clinically."
             : "No diagnostic abnormality detected above threshold."}

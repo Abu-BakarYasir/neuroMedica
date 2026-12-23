@@ -78,16 +78,16 @@ export function EcgAnalyzer() {
     <div className="w-full max-w-[1100px] mx-auto px-2 pb-10">
       {/* Header */}
       <div className="mb-6 flex items-start gap-3">
-        <div className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-neuro-primary/15 to-neuro-primary/5 flex items-center justify-center flex-shrink-0">
+        <div className="w-11 h-11 rounded-[12px] bg-neuro-primary/10 flex items-center justify-center flex-shrink-0">
           <Activity className="h-5 w-5 text-neuro-primary" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">
-            12-Lead ECG Diagnosis
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-foreground">
+            12-lead ECG
           </h1>
           <p className="text-[13px] text-muted-foreground mt-0.5">
-            PTB-XL diagnostic superclasses — Normal, Myocardial Infarction,
-            ST/T Change, Conduction Disturbance, and Hypertrophy.
+            Scores for normal, myocardial infarction, ST/T change, conduction
+            disturbance and hypertrophy.
           </p>
         </div>
       </div>
@@ -112,11 +112,11 @@ export function EcgAnalyzer() {
           Upload a 12-lead recording
         </p>
         <p className="text-[12px] text-muted-foreground mb-5 max-w-[560px] mx-auto leading-relaxed">
-          <span className="font-medium text-foreground">WFDB</span> — select both
-          the <code>.hea</code> and <code>.dat</code> files (PTB-XL native, most
-          reliable). <span className="font-medium text-foreground">CSV</span> — 12
-          columns, one per lead. <span className="font-medium text-foreground">Image</span> —
-          a photo/scan of a 12-lead chart (best-effort; flagged as approximate).
+          <span className="font-medium text-foreground">WFDB:</span> choose both
+          the <code>.hea</code> and <code>.dat</code> files. This is the most
+          reliable. <span className="font-medium text-foreground">CSV:</span> 12
+          columns, one per lead. <span className="font-medium text-foreground">Image:</span>{" "}
+          a photograph or scan of the paper trace. The result is approximate.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Button
@@ -149,7 +149,7 @@ export function EcgAnalyzer() {
       {isLoading && (
         <div className="mt-6 flex items-center justify-center gap-3 rounded-[14px] border border-border bg-card p-6 text-[13px] text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin text-neuro-primary" />
-          Analyzing the 12-lead recording — this may take a few seconds on the
+          Reading the recording. This may take a few seconds on the
           first request while the model warms up.
         </div>
       )}
@@ -191,7 +191,7 @@ export function EcgAnalyzer() {
         >
           <div className="flex items-center justify-between mb-4">
             <div className="text-[13px] font-semibold text-foreground">
-              Diagnostic superclass probabilities
+              Score for each diagnostic group
             </div>
             <div className="text-[11px] text-muted-foreground">
               threshold {Math.round(result.threshold * 100)}% · source {result.source_format}
@@ -199,7 +199,7 @@ export function EcgAnalyzer() {
           </div>
           {!result.interpretation.reliable && (
             <div className="mb-3 text-[11px] font-medium text-rose-600 dark:text-rose-400">
-              Unverified — shown for reference only.
+              Unverified. Shown for reference only.
             </div>
           )}
           <div className="space-y-3">
