@@ -1,15 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
-import { Agent } from "undici";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_CHAT_API_URL || "http://localhost:8000";
-
-/** TF inference + R-peak detection on a long signal can be slow on cold start. */
-const BACKEND_FETCH_AGENT = new Agent({
-  headersTimeout: 5 * 60 * 1000,
-  bodyTimeout: 5 * 60 * 1000,
-  connectTimeout: 60_000,
-});
 
 export const maxDuration = 300;
 
@@ -29,12 +21,11 @@ async function forward(
     );
   }
 
-  const init: RequestInit & { dispatcher?: Agent } = {
+  const init: RequestInit = {
     method: "POST",
     headers: {
       Authorization: `Bearer ${session.access_token}`,
     },
-    dispatcher: BACKEND_FETCH_AGENT,
   };
 
   if (forwardForm) {

@@ -1,16 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
-import { Agent } from "undici";
 
 const BACKEND_URL =
   process.env.NEXT_PUBLIC_CHAT_API_URL || "http://localhost:8000";
-
-/** RAG + LLM can exceed Node's default Undici timeouts on a cold start. */
-const BACKEND_FETCH_AGENT = new Agent({
-  headersTimeout: 25 * 60 * 1000,
-  bodyTimeout: 25 * 60 * 1000,
-  connectTimeout: 120_000,
-});
 
 export const maxDuration = 300;
 
@@ -43,7 +35,6 @@ export async function POST(request: NextRequest) {
       Authorization: `Bearer ${session.access_token}`,
     },
     body: JSON.stringify({ symptoms }),
-    dispatcher: BACKEND_FETCH_AGENT,
   } as RequestInit);
 
   if (!upstream.ok || !upstream.body) {

@@ -1,15 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
-import { Agent } from "undici";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_CHAT_API_URL || "http://localhost:8000";
-
-/** RAG can exceed Node's default ~5min Undici headers timeout (model load + Qdrant + LLM). */
-const BACKEND_FETCH_AGENT = new Agent({
-  headersTimeout: 25 * 60 * 1000,
-  bodyTimeout: 25 * 60 * 1000,
-  connectTimeout: 120_000,
-});
 
 export const maxDuration = 300;
 
@@ -47,7 +39,6 @@ export async function POST(request: NextRequest) {
         history: history || [],
         use_rag: Boolean(useRag),
       }),
-      dispatcher: BACKEND_FETCH_AGENT,
     } as RequestInit);
 
     if (!response.ok) {
