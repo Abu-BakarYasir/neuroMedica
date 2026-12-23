@@ -14,7 +14,7 @@ export function WaveformPlot({
   samples,
   width = 320,
   height = 96,
-  stroke = "#F47325",
+  stroke = "#c9430f",
   className,
 }: WaveformPlotProps) {
   if (!samples.length) return null;

@@ -1,3 +1,10 @@
+> **Current design (December 2026).** This replaces the colours, fonts, gradients and landing page described below, which are kept for history.
+>
+> - Colours: ink `#10232b`, orange `#c9430f` (text and buttons) and `#e2501c` (the dot in the mark). Tokens are in `app/globals.css`; the public site's are in `app/(site)/styles/base.css`. Flat colours only, no gradients.
+> - Type: Hanken Grotesk for text, Source Serif 4 for page headings.
+> - Public pages are in `app/(site)`, with copy in `lib/site`. Every number there must come from the repo or a named source. No invented people, clinics, users or ratings.
+> - Contact details stay hidden until `NEXT_PUBLIC_CONTACT_EMAIL` is set.
+
 # Neuro Medica Design System
 
 This document provides a comprehensive design system and style guide for building the **Neuro Medica** application from scratch. All design specifications, component styles, spacing conventions, and implementation guidelines are documented here to ensure consistent implementation across the entire application.

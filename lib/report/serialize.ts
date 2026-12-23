@@ -45,7 +45,7 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 export function ecgToItem(result: EcgDiagnosisResponse): ReportItem {
   const interp = result.interpretation;
   const probLines = result.diagnoses
-    .map((d) => `- ${d.code} (${d.name}): ${pct(d.probability)}${d.positive ? " — detected" : ""}`)
+    .map((d) => `- ${d.code} (${d.name}): ${pct(d.probability)}${d.positive ? ", detected" : ""}`)
     .join("\n");
 
   const md = [
@@ -138,7 +138,7 @@ export function symptomToItem(result: SymptomExploreResponse): ReportItem {
   ]
     .filter(Boolean)
     .join("\n");
-  return makeItem("symptom", "Symptom Explorer — Differential", md);
+  return makeItem("symptom", "Symptom Explorer: differential", md);
 }
 
 export function qaToItem(
@@ -153,7 +153,7 @@ export function qaToItem(
         .join("\n")
     : "";
   const md = `**Q:** ${question}\n\n${answer}${sources}`;
-  const title = `Medical Q&A — ${question.length > 60 ? question.slice(0, 57) + "…" : question}`;
+  const title = `Medical Q&A: ${question.length > 60 ? question.slice(0, 57) + "…" : question}`;
   return makeItem("qa", title, md);
 }
 

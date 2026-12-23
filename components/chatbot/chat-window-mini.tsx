@@ -1,5 +1,6 @@
 "use client";
 
+import { NeuroMedicaMark } from "@/components/neuromedica-logo";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { ChatMessage } from "./chat-message";
 import { ChatInput } from "./chat-input";
@@ -114,12 +115,10 @@ export function ChatWindowMini({
       {/* Mini header */}
       <div className="flex items-center justify-between p-3 border-b border-gray-200 dark:border-white/10">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neuro-primary to-neuro-primary-dark flex items-center justify-center">
-            <span className="text-white text-xs font-semibold">MA</span>
-          </div>
+          <NeuroMedicaMark size={24} />
           <div>
             <h3 className="font-semibold text-sm text-gray-900 dark:text-neutral-100">
-              Med Assistant
+              NeuroMedica assistant
             </h3>
           </div>
         </div>
@@ -140,7 +139,7 @@ export function ChatWindowMini({
             <p className="text-sm text-gray-500 dark:text-neutral-400">
               {isAuthenticated
                 ? "How can I help you today?"
-                : "Ask me about Neuro Medica — what it is, what it does, and how to get started."}
+                : "Ask me what NeuroMedica does and how to get started."}
             </p>
           </div>
         ) : (
@@ -150,7 +149,7 @@ export function ChatWindowMini({
             ))}
             {isLoading && (
               <div className="flex gap-3 p-4 justify-start">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-neuro-primary/20 to-neuro-primary/10 flex items-center justify-center">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-neuro-primary/10 flex items-center justify-center">
                   <Loader2 className="w-4 h-4 text-neuro-primary animate-spin" />
                 </div>
                 <div className="bg-gray-100 dark:bg-white/10 rounded-lg px-4 py-2.5">

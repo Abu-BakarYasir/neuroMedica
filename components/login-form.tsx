@@ -1,14 +1,11 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FormError, PasswordField } from "@/components/auth-fields";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { GoogleIcon } from "@/components/icons/google-icon";
-import { EyeIcon, EyeOffIcon } from "@/components/icons/eye-icon";
 import {
   getRememberedEmail,
   setRememberedEmail,
@@ -17,16 +14,11 @@ import {
   friendlyOAuthError,
   GOOGLE_LOGIN_ENABLED,
 } from "@/lib/auth/oauth-error";
-import { NeuroMedicaMark } from "@/components/neuromedica-logo";
 
-export function LoginForm({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<"div">) {
+export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -81,145 +73,48 @@ export function LoginForm({
   };
 
   return (
-    <div
-      className={cn(
-        "w-[435px] min-h-[507px] rounded-[20px] border border-[#EDEDED] dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-card))] px-[36px] py-[46px] shadow-[0px_3px_16px_0px_rgba(30,37,75,0.02),0px_2px_2px_0px_rgba(30,37,75,0.01)] dark:shadow-none flex flex-col",
-        className
-      )}
-      {...props}
-    >
-      <div className="flex flex-col gap-[32px] items-center w-full">
-        {/* Header */}
-        <div className="flex flex-col gap-3 items-center text-center">
-          <NeuroMedicaMark size={48} className="mb-1" />
-          <h1 className="text-2xl font-semibold text-[#212121] dark:text-neutral-100 leading-tight tracking-[0.24px]">
-            Welcome to NeuroMedica
-          </h1>
-          <p className="text-sm font-normal text-[#6B6C6E] dark:text-neutral-400 leading-[1.15]">
-            Enter your credentials to access your account.
-          </p>
+    <>
+      <h1>Welcome back</h1>
+      <p className="au-lead">Log in to your workspace.</p>
+      <form onSubmit={handleLogin}>
+        {GOOGLE_LOGIN_ENABLED && (
+          <>
+            <button type="button" className="btn" onClick={handleGoogleLogin} disabled={isLoading}>
+              <GoogleIcon className="w-4 h-4" />
+              Continue with Google
+            </button>
+            <div className="au-or">or</div>
+          </>
+        )}
+        <Field label="Email" type="email" name="email" autoComplete="email" required value={email} onChange={setEmail} />
+        <PasswordField
+          label="Password"
+          name="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={setPassword}
+        />
+        <div className="au-row">
+          <span className="au-check">
+            <input
+              id="remember-me"
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(event) => setRememberMe(event.target.checked)}
+            />
+            <label htmlFor="remember-me">Remember me</label>
+          </span>
+          <Link href="/auth/forgot-password">Forgot password?</Link>
         </div>
-
-        {/* Form */}
-        <form onSubmit={handleLogin} className="flex flex-col gap-[22px] items-center w-[300px]">
-          <div className="flex flex-col gap-6 items-start w-full">
-            <div className="flex flex-col gap-6 items-start w-full">
-              {GOOGLE_LOGIN_ENABLED && (
-                <>
-                  {/* Google Sign In Button */}
-                  <button
-                    type="button"
-                    onClick={handleGoogleLogin}
-                    disabled={isLoading}
-                    className="h-[40px] w-full rounded-[10px] border border-[#EDEDED] dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-elevated))] flex items-center justify-center gap-2 shadow-[0px_3px_16px_0px_rgba(30,37,75,0.02),0px_2px_2px_0px_rgba(30,37,75,0.01)] dark:shadow-none hover:bg-gray-50 dark:hover:bg-white/10 transition-colors disabled:opacity-50"
-                  >
-                    <GoogleIcon className="w-4 h-4" />
-                    <span className="text-sm font-normal text-[#212121] dark:text-neutral-200">
-                      Sign in with Google
-                    </span>
-                  </button>
-
-                  {/* Divider */}
-                  <div className="flex items-center gap-3 w-full">
-                    <span className="h-px flex-1 bg-[rgba(107,108,110,0.15)] dark:bg-white/10" />
-                    <span className="text-xs font-medium text-[#212121] dark:text-neutral-400 lowercase">
-                      or
-                    </span>
-                    <span className="h-px flex-1 bg-[rgba(107,108,110,0.15)] dark:bg-white/10" />
-                  </div>
-                </>
-              )}
-
-              {/* Form Fields */}
-              <div className="flex flex-col gap-4 items-start w-full">
-                <div className="flex flex-col gap-2 items-start w-full">
-                  <Input
-                    type="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    autoComplete="email"
-                    className="h-[40px] w-full rounded-[10px] border border-[#EDEDED] dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-elevated))] px-3 text-[13px] font-normal text-[#212121] dark:text-neutral-100 placeholder:text-[#8D8D8D] dark:placeholder:text-neutral-500 shadow-[0px_3px_16px_0px_rgba(30,37,75,0.02),0px_2px_2px_0px_rgba(30,37,75,0.01)] dark:shadow-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E55A2A]"
-                  />
-                  <div className="relative w-full">
-                    <Input
-                      type={showPassword ? "text" : "password"}
-                      placeholder="Password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                      className="h-[40px] w-full rounded-[10px] border border-[#EDEDED] dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-elevated))] px-3 pr-10 text-[13px] font-normal text-[#212121] dark:text-neutral-100 placeholder:text-[#8D8D8D] dark:placeholder:text-neutral-500 shadow-[0px_3px_16px_0px_rgba(30,37,75,0.02),0px_2px_2px_0px_rgba(30,37,75,0.01)] dark:shadow-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E55A2A]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8D8D8D] dark:text-neutral-400 hover:text-[#212121] dark:hover:text-neutral-200 transition-colors"
-                    >
-                      {showPassword ? (
-                        <EyeOffIcon className="w-4 h-4" />
-                      ) : (
-                        <EyeIcon className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Remember Me & Forgot Password */}
-                <div className="flex items-center justify-between w-full">
-                  <div className="flex items-center gap-1.5">
-                    <Checkbox
-                      id="remember-me"
-                      checked={rememberMe}
-                      onCheckedChange={(checked) =>
-                        setRememberMe(checked === true)
-                      }
-                      className="rounded-[6px] border border-[#EDEDED] dark:border-white/20 data-[state=checked]:bg-[#F76B15] data-[state=checked]:border-[#F76B15] w-3 h-3"
-                    />
-                    <label
-                      htmlFor="remember-me"
-                      className="text-xs font-normal text-[#212121] dark:text-neutral-300 leading-[1.15] cursor-pointer"
-                    >
-                      Remember me
-                    </label>
-                  </div>
-                  <Link
-                    href="/auth/forgot-password"
-                    className="text-xs font-semibold text-[#F76B15] hover:text-[#e55a0a] transition-colors"
-                  >
-                    Forgot password?
-                  </Link>
-                </div>
-              </div>
-
-              {error && (
-                <p className="text-xs text-red-500 dark:text-red-400 w-full">{error}</p>
-              )}
-
-              {/* Continue Button */}
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="h-[40px] w-full rounded-[16px] text-sm font-normal text-white shadow-[0px_1.43px_3.06px_0px_rgba(0,0,0,0.04),0px_5.72px_5.72px_0px_rgba(0,0,0,0.03),0px_12.87px_7.76px_0px_rgba(0,0,0,0.02),0px_22.67px_9.19px_0px_rgba(0,0,0,0.01)] hover:brightness-110 disabled:opacity-50 transition-all relative overflow-hidden"
-                style={{
-                  background:
-                    "linear-gradient(180deg, #FFA8C8 7%, #F58947 70%, #F47325 88%, #FF4F34 100%)",
-                }}
-              >
-                <span className="relative z-10">
-                  {isLoading ? "Signing in..." : "Continue"}
-                </span>
-                <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_0px_8.4px_4.2px_rgba(255,255,255,0.4),inset_0px_4px_3px_0px_rgba(255,255,255,0.28)]" />
-              </button>
-            </div>
-
-            {/* Footer */}
-            <p className="text-[13px] font-normal text-[#BBBBBB] dark:text-neutral-500 text-center leading-[1.15] w-full">
-              Crafted with ❤️ by NeuroMedica
-            </p>
-          </div>
-        </form>
-      </div>
-    </div>
+        <FormError message={error} />
+        <button type="submit" className="btn k" disabled={isLoading}>
+          {isLoading ? "Logging in…" : "Log in"}
+        </button>
+      </form>
+      <p className="au-alt">
+        New to NeuroMedica? <Link href="/auth/sign-up">Create an account</Link>
+      </p>
+    </>
   );
 }

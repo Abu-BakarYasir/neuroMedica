@@ -82,16 +82,15 @@ export function CxrAnalyzer() {
     <div className="w-full max-w-[1100px] mx-auto px-2 pb-10">
       {/* Header */}
       <div className="mb-6 flex items-start gap-3">
-        <div className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-neuro-primary/15 to-neuro-primary/5 flex items-center justify-center flex-shrink-0">
+        <div className="w-11 h-11 rounded-[12px] bg-neuro-primary/10 flex items-center justify-center flex-shrink-0">
           <Stethoscope className="h-5 w-5 text-neuro-primary" />
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">
-            Chest X-ray Analysis
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-foreground">
+            Chest X-ray
           </h1>
           <p className="text-[13px] text-muted-foreground mt-0.5">
-            Multi-label classification of 14 thoracic pathologies (NIH ChestX-ray14)
-            with an overall Normal/Abnormal screen, powered by a fine-tuned DenseNet-121.
+            A normal or abnormal screen, with a score for each of 14 findings.
           </p>
         </div>
       </div>
@@ -144,7 +143,7 @@ export function CxrAnalyzer() {
       {isLoading && (
         <div className="mt-6 flex items-center justify-center gap-3 rounded-[14px] border border-border bg-card p-6 text-[13px] text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin text-neuro-primary" />
-          Analyzing radiograph — this may take a few seconds on the first request
+          Reading the radiograph. This may take a few seconds on the first request
           while the model warms up.
         </div>
       )}

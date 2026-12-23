@@ -51,7 +51,7 @@ export function ClinicalInterpretation({
         <div className="flex items-center gap-2 mb-3 rounded-[10px] bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 px-3 py-2">
           <Siren className="h-4 w-4 text-rose-600 dark:text-rose-400 flex-shrink-0" />
           <span className="text-[12px] font-semibold text-rose-700 dark:text-rose-300">
-            Time-critical finding — if acute, seek urgent cardiology review.
+            Time-critical finding. If acute, seek urgent cardiology review.
           </span>
         </div>
       )}

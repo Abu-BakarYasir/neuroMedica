@@ -2,7 +2,7 @@
  * Guest (logged-out) chatbot responder.
  *
  * Visitors on the public landing page can use the floating chat, but ONLY for
- * general questions about the product (what Neuro Medica is, what it does, who
+ * general questions about the product (what NeuroMedica is, what it does, who
  * it is for, how to get started). Anything that touches clinical features —
  * patient records, ECG / X-ray analysis, prescriptions, diagnoses, evidence-
  * based medical answers — requires an account, so we answer with a friendly
@@ -57,7 +57,7 @@ const FAQS: Faq[] = [
       /about (neuro\s*medica|this|the (app|platform))/i,
     ],
     answer:
-      "**Neuro Medica** is an explainable-AI platform for medical education. It helps medical students, clinicians, and researchers learn from AI — not just *what* the AI predicts, but *why*, with visual explanations, confidence scores, and reference-grounded answers.\n\nIt brings several AI modules into one place:\n\n- **ECG signal analysis** — 12-lead diagnostic insights\n- **Chest X-ray analysis** — with Grad-CAM visual explanations\n- **Prescription scanning** — digitize handwritten prescriptions\n- **Symptom explorer** and **evidence-based medical Q&A** with citations\n\nTo actually use these tools you'll need to sign in.",
+      "**NeuroMedica** is an explainable-AI platform for medical education. It helps medical students, clinicians, and researchers learn from AI — not just *what* the AI predicts, but *why*, with visual explanations, confidence scores, and reference-grounded answers.\n\nIt brings several AI modules into one place:\n\n- **ECG signal analysis** — 12-lead diagnostic insights\n- **Chest X-ray analysis** — with Grad-CAM visual explanations\n- **Prescription scanning** — digitize handwritten prescriptions\n- **Symptom explorer** and **evidence-based medical Q&A** with citations\n\nTo actually use these tools you'll need to sign in.",
   },
   {
     patterns: [
@@ -68,7 +68,7 @@ const FAQS: Faq[] = [
       /^help$/i,
     ],
     answer:
-      "I'm the Neuro Medica assistant. On this page I can answer general questions about the platform — what it is, who it's for, and how to get started.\n\nInside the app (after you sign in), Neuro Medica can:\n\n- Analyze **ECG** signals and **chest X-rays** with visual explanations\n- Scan and digitize **prescriptions**\n- Explore **symptoms** and answer **evidence-based medical questions** with citations\n- Generate and save **patient reports**\n\nWant to try it? Just create an account or sign in.",
+      "I'm the NeuroMedica assistant. On this page I can answer general questions about the platform — what it is, who it's for, and how to get started.\n\nInside the app (after you sign in), NeuroMedica can:\n\n- Analyze **ECG** signals and **chest X-rays** with visual explanations\n- Scan and digitize **prescriptions**\n- Explore **symptoms** and answer **evidence-based medical questions** with citations\n- Generate and save **patient reports**\n\nWant to try it? Just create an account or sign in.",
   },
   {
     patterns: [
@@ -77,7 +77,7 @@ const FAQS: Faq[] = [
       /is (it|this) for (doctors|students|me)/i,
     ],
     answer:
-      "Neuro Medica is built for **medical students, clinicians, and researchers** who want to learn with AI they can actually understand. Its explainability features — visual heatmaps, confidence scores, and cited sources — make it especially useful as a teaching and study tool. It assists clinical reasoning but does **not** replace a qualified professional.",
+      "NeuroMedica is built for **medical students, clinicians, and researchers** who want to learn with AI they can actually understand. Its explainability features — visual heatmaps, confidence scores, and cited sources — make it especially useful as a teaching and study tool. It assists clinical reasoning but does **not** replace a qualified professional.",
   },
   {
     patterns: [
@@ -86,7 +86,7 @@ const FAQS: Faq[] = [
       /what.*explainable/i,
     ],
     answer:
-      "Neuro Medica pairs each AI prediction with an **explanation** so you can see the reasoning:\n\n- **Visual** — e.g. Grad-CAM heatmaps highlight the regions of an X-ray that drove a finding\n- **Quantitative** — confidence scores accompany each result\n- **Grounded** — medical answers come with **citations** to the literature via a retrieval-augmented (RAG) pipeline\n\nThis is designed for learning, where understanding *why* matters as much as the answer. Sign in to try any module.",
+      "NeuroMedica pairs each AI prediction with an **explanation** so you can see the reasoning:\n\n- **Visual** — e.g. Grad-CAM heatmaps highlight the regions of an X-ray that drove a finding\n- **Quantitative** — confidence scores accompany each result\n- **Grounded** — medical answers come with **citations** to the literature via a retrieval-augmented (RAG) pipeline\n\nThis is designed for learning, where understanding *why* matters as much as the answer. Sign in to try any module.",
   },
   {
     patterns: [
@@ -106,7 +106,7 @@ const FAQS: Faq[] = [
       /pricing/i,
     ],
     answer:
-      "Neuro Medica is **free to get started — no credit card required**. Create an account to explore the AI modules.",
+      "NeuroMedica is **free to get started — no credit card required**. Create an account to explore the AI modules.",
   },
   {
     patterns: [
@@ -115,12 +115,12 @@ const FAQS: Faq[] = [
       /privacy/i,
     ],
     answer:
-      "Neuro Medica is designed as an **educational** tool. Every result comes with explanations and confidence scores so you can judge it critically, and medical answers are grounded in cited sources. Important: it **assists** learning and clinical reasoning but does **not** replace a qualified healthcare professional, and it should not be used for real diagnosis or treatment decisions.",
+      "NeuroMedica is designed as an **educational** tool. Every result comes with explanations and confidence scores so you can judge it critically, and medical answers are grounded in cited sources. Important: it **assists** learning and clinical reasoning but does **not** replace a qualified healthcare professional, and it should not be used for real diagnosis or treatment decisions.",
   },
   {
     patterns: [/who (are|r) (you|u)/i, /what are you/i, /your name/i],
     answer:
-      "I'm **Neuro Medica AI**, the assistant for the Neuro Medica platform. On this page I can tell you about the product and help you get started. Sign in to unlock the clinical and learning tools.",
+      "I'm **NeuroMedica AI**, the assistant for the NeuroMedica platform. On this page I can tell you about the product and help you get started. Sign in to unlock the clinical and learning tools.",
   },
 ];
 
@@ -129,7 +129,7 @@ function loginRequiredReply(): GuestReply {
   return {
     requiresLogin: true,
     content:
-      "That's something I can help with once you're signed in. 🔒\n\nClinical features — patient records, ECG and X-ray analysis, prescriptions, and evidence-based medical answers — need an account to keep medical data secure.\n\n**[Sign in or create a free account](/auth/login)** to continue, then ask me again.",
+      "That's something I can help with once you're signed in.\n\nPatient records, ECG and X-ray analysis, prescriptions and medical answers with references need an account.\n\n**[Sign in or create a free account](/auth/login)** to continue, then ask me again.",
   };
 }
 
@@ -158,7 +158,7 @@ export function answerGuestMessage(message: string): GuestReply {
     return {
       requiresLogin: false,
       content:
-        "Hi! I'm **Neuro Medica AI** 👋 I can tell you about the platform — what it is, what it does, and how to get started. What would you like to know?",
+        "Hi! I'm the **NeuroMedica** assistant. I can tell you what the platform does and how to get started. What would you like to know?",
     };
   }
 

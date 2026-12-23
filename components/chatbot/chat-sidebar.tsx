@@ -1,5 +1,6 @@
 "use client";
 
+import { NeuroMedicaMark } from "@/components/neuromedica-logo";
 import { useState, useRef, useEffect } from "react";
 import {
   MessageSquarePlus,
@@ -177,11 +178,9 @@ export function ChatSidebar({
       {/* Header — brand + collapse */}
       <div className="flex items-center justify-between h-14 px-3 border-b border-border">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-neuro-primary to-neuro-primary-dark flex items-center justify-center shrink-0">
-            <span className="text-white text-[11px] font-semibold">MA</span>
-          </div>
+          <NeuroMedicaMark size={22} className="shrink-0" />
           <span className="text-sm font-semibold text-foreground truncate">
-            Med Assistant
+            NeuroMedica
           </span>
         </div>
         <Button

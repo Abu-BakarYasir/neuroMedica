@@ -11,31 +11,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
-        // Neuro Medica Custom Colors
         neuro: {
-          primary: "#E55A2A",
-          "primary-light": "#F07A4A",
-          "primary-dark": "#C44A1A",
-          "primary-lighter": "#F5A07A",
-          "primary-darker": "#A03A15",
+          primary: "hsl(var(--neuro-primary) / <alpha-value>)",
+          "primary-light": "hsl(var(--neuro-primary-light) / <alpha-value>)",
+          "primary-dark": "hsl(var(--neuro-primary-dark) / <alpha-value>)",
           secondary: "hsl(var(--neuro-secondary))",
           accent: "hsl(var(--neuro-accent))",
-        },
-        // Brand colors for easy access
-        brand: {
-          50: '#FEF7F3',
-          100: '#FEEEE6',
-          200: '#FDD9C7',
-          300: '#FBC4A8',
-          400: '#F8A089',
-          500: '#E55A2A',
-          600: '#C44A1A',
-          700: '#A03A15',
-          800: '#7C2D10',
-          900: '#58200B',
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

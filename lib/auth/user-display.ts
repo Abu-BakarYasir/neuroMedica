@@ -71,3 +71,11 @@ export function timeGreeting(date: Date = new Date()): string {
   if (hour < 17) return "Good afternoon";
   return "Good evening";
 }
+
+/** Up to two initials for an avatar, ignoring a leading "Dr.". */
+export function initials(name: string): string {
+  const parts = name.replace(/^dr\.?\s+/i, "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "";
+  const last = parts.length > 1 ? parts[parts.length - 1] : "";
+  return (parts[0].charAt(0) + last.charAt(0)).toUpperCase();
+}

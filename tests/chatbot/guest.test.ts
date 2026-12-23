@@ -3,9 +3,9 @@ import { answerGuestMessage } from "@/lib/chatbot/guest";
 
 describe("answerGuestMessage", () => {
   it("answers a general 'what is' product question without login", () => {
-    const reply = answerGuestMessage("What is Neuro Medica?");
+    const reply = answerGuestMessage("What is NeuroMedica?");
     expect(reply.requiresLogin).toBe(false);
-    expect(reply.content.toLowerCase()).toContain("neuro medica");
+    expect(reply.content.toLowerCase()).toContain("neuromedica");
   });
 
   it("answers 'how can you help' without login", () => {

@@ -1,234 +1,86 @@
-// Doctor dashboard content library
-// All text content, data, and structured information for doctor dashboard sections
-
-export const doctorWelcomeContent = {
-  greeting: "Welcome back, Dr.",
-  subtitle: "Your clinical dashboard",
-};
-
-export const patientManagementContent = {
-  title: "Patient Management",
-  stats: [
-    {
-      id: "total-patients",
-      label: "Total Patients",
-      value: 247,
-      trend: "up",
-      comparison: "vs. last month",
-      icon: "/assets/icons/total-patients-icon.svg",
-    },
-    {
-      id: "active-patients",
-      label: "Active Patients",
-      value: 189,
-      trend: "up",
-      comparison: "vs. last month",
-      icon: "/assets/icons/active-patients-icon.svg",
-    },
-    {
-      id: "new-patients",
-      label: "New This Month",
-      value: 23,
-      trend: "neutral",
-      comparison: "vs. last month",
-      icon: "/assets/icons/total-patients-icon.svg",
-    },
-  ],
-  quickActions: [
-    {
-      label: "Add New Patient",
-      icon: "plus",
-      href: "#",
-    },
-    {
-      label: "View All Patients",
-      icon: "users",
-      href: "#",
-    },
-  ],
-};
+// Text and links for the dashboard. Counts and records always come from the
+// database: never put example patients, figures or notifications in this file.
 
 export const clinicalToolsContent = {
-  title: "Clinical Tools",
-  subtitle: "Access AI-powered medical analysis tools",
+  title: "Clinical tools",
+  subtitle: "Add any result to a report as you go.",
   tools: [
     {
       id: "chest-xray",
-      name: "Chest X-ray Analysis",
-      description: "Multi-label classification with visual explanations",
+      name: "Chest X-ray",
+      description: "Score 14 findings and see the region behind the leading one.",
       icon: "Stethoscope",
       href: "/protected/chest-x-ray",
-      color: "from-neuro-primary/10 to-neuro-primary/5",
     },
     {
       id: "ecg-analysis",
-      name: "ECG Signal Analysis",
-      description: "Rhythm detection and interval analysis",
+      name: "12-lead ECG",
+      description: "Read five diagnostic groups, heart rate and rhythm.",
       icon: "Activity",
       href: "/protected/ecg-signal-analysis",
-      color: "from-blue-100 to-blue-50",
     },
     {
       id: "rag-qa",
       name: "Medical Q&A",
-      description: "Reference-grounded answers with citations",
+      description: "Ask the literature and get a referenced answer.",
       icon: "BookOpen",
       href: "/protected/medical-qa",
-      color: "from-green-100 to-green-50",
-    },
-    {
-      id: "medical-ocr",
-      name: "Medical OCR",
-      description: "Extract data from prescriptions and notes",
-      icon: "FileText",
-      href: "/protected/doctors#prescription-ocr",
-      color: "from-purple-100 to-purple-50",
     },
     {
       id: "symptom-explorer",
       name: "Symptom Explorer",
-      description: "Symptom-to-disease mapping with ontologies",
+      description: "Turn a presentation into a ranked differential.",
       icon: "Search",
       href: "/protected/symptom-explorer",
-      color: "from-orange-100 to-orange-50",
+    },
+    {
+      id: "medical-ocr",
+      name: "Prescription scan",
+      description: "Photograph a prescription, check the fields and save it.",
+      icon: "FileText",
+      href: "/protected/doctors#prescription-ocr",
     },
     {
       id: "report-generator",
       name: "Report Generator",
-      description: "Create structured medical reports",
+      description: "Bring results and notes together, then export a PDF.",
       icon: "FileCheck",
       href: "/protected/report-generator",
-      color: "from-pink-100 to-pink-50",
-    },
-  ],
-};
-
-export const recentActivityContent = {
-  title: "Recent Activity",
-  subtitle: "Your latest reports and analyses",
-  activities: [
-    {
-      id: "1",
-      type: "Chest X-ray Analysis",
-      patient: "John Doe",
-      date: "2 hours ago",
-      status: "completed",
-      reportId: "RPT-2024-001",
-    },
-    {
-      id: "2",
-      type: "ECG Analysis",
-      patient: "Jane Smith",
-      date: "5 hours ago",
-      status: "completed",
-      reportId: "RPT-2024-002",
-    },
-    {
-      id: "3",
-      type: "Medical Report",
-      patient: "Robert Johnson",
-      date: "1 day ago",
-      status: "completed",
-      reportId: "RPT-2024-003",
-    },
-    {
-      id: "4",
-      type: "Chest X-ray Analysis",
-      patient: "Emily Davis",
-      date: "2 days ago",
-      status: "completed",
-      reportId: "RPT-2024-004",
-    },
-    {
-      id: "5",
-      type: "Medical Q&A",
-      patient: "Michael Brown",
-      date: "3 days ago",
-      status: "completed",
-      reportId: "RPT-2024-005",
-    },
-  ],
-};
-
-export const notificationsContent = {
-  title: "Notifications",
-  notifications: [
-    {
-      id: "1",
-      type: "alert",
-      title: "AI Predictive Alert",
-      message: "New pattern detected in patient ECG analysis",
-      time: "30 minutes ago",
-      unread: true,
-      priority: "high",
-    },
-    {
-      id: "2",
-      type: "info",
-      title: "Report Ready",
-      message: "Your chest X-ray analysis report is ready for review",
-      time: "2 hours ago",
-      unread: true,
-      priority: "medium",
-    },
-    {
-      id: "3",
-      type: "reminder",
-      title: "Follow-up Reminder",
-      message: "Patient follow-up scheduled for tomorrow",
-      time: "1 day ago",
-      unread: false,
-      priority: "low",
-    },
-    {
-      id: "4",
-      type: "alert",
-      title: "System Update",
-      message: "New features available in ECG analysis module",
-      time: "2 days ago",
-      unread: false,
-      priority: "low",
     },
   ],
 };
 
 export const medicalResourcesContent = {
-  title: "Medical Resources",
-  subtitle: "Quick access to medical references and documentation",
+  title: "Medical references",
+  subtitle: "Official sources, opened in a new tab.",
   resources: [
     {
-      id: "1",
-      name: "Biomedical Literature",
-      description: "Access peer-reviewed medical journals",
+      id: "pubmed",
+      name: "PubMed",
+      description: "Biomedical literature",
       icon: "BookOpen",
-      href: "#",
+      href: "https://pubmed.ncbi.nlm.nih.gov/",
     },
     {
-      id: "2",
-      name: "ICD-10 Codes",
-      description: "International classification of diseases",
+      id: "icd-10",
+      name: "ICD-10",
+      description: "WHO classification of diseases",
       icon: "FileText",
-      href: "#",
+      href: "https://icd.who.int/browse10/2019/en",
     },
     {
-      id: "3",
+      id: "snomed-ct",
       name: "SNOMED CT",
-      description: "Systematized nomenclature of medicine",
+      description: "Clinical terms browser",
       icon: "Database",
-      href: "#",
+      href: "https://browser.ihtsdotools.org/",
     },
     {
-      id: "4",
-      name: "Clinical Guidelines",
-      description: "Evidence-based clinical practice guidelines",
+      id: "guidelines",
+      name: "Practice guidelines",
+      description: "Latest guidelines listed in PubMed",
       icon: "FileCheck",
-      href: "#",
+      href: "https://pubmed.ncbi.nlm.nih.gov/?term=practice+guideline%5Bpt%5D&sort=date",
     },
   ],
 };
-
-
-
-
-
-

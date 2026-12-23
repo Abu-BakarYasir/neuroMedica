@@ -5,20 +5,19 @@ import type { ReportItem } from "@/lib/report/types";
 import { ReportSection } from "./report-sections";
 
 const C = {
-  primary: "#F47325",
-  primaryDark: "#D85C18",
-  ink: "#111827",
-  body: "#374151",
-  muted: "#6B7280",
+  primary: "#C9430F",
+  ink: "#10232B",
+  body: "#3B4D55",
+  muted: "#5d6f77",
   faint: "#9CA3AF",
-  border: "#E5E7EB",
+  border: "#DFE6E9",
   hair: "#EEF0F3",
-  bg: "#F9FAFB",
+  bg: "#F5F8F9",
 };
 
 const KIND_EXAM: Record<ReportItem["kind"], string> = {
-  ecg: "Electrocardiogram (ECG) — AI heartbeat analysis",
-  cxr: "Chest radiograph (X-ray) — AI screening",
+  ecg: "Electrocardiogram (ECG), 12-lead AI analysis",
+  cxr: "Chest radiograph (X-ray), AI screening",
   qa: "Medical literature Q&A",
   symptom: "Symptom differential analysis",
   note: "Clinical note",
@@ -30,13 +29,6 @@ const KIND_TAG: Record<ReportItem["kind"], string> = {
   qa: "REFERENCE",
   symptom: "ASSESSMENT",
   note: "NOTE",
-};
-
-const CLINIC = {
-  address: "1 Innovation Way, Lahore, Pakistan",
-  phone: "+92 42 111 NEURO",
-  email: "care@neuromedica.health",
-  web: "neuromedica.health",
 };
 
 const DISCLAIMER =
@@ -141,10 +133,10 @@ export const ReportDocument = forwardRef<HTMLDivElement, { data: ReportDocumentD
         }}
       >
         {/* Accent bar */}
-        <div style={{ height: 6, background: `linear-gradient(90deg, ${C.primary}, ${C.primaryDark})` }} />
+        <div style={{ height: 6, background: C.primary }} />
 
         <div style={{ padding: "28px 36px 36px" }}>
-          {/* Clinic header */}
+          {/* Header */}
           <div data-block>
             <div
               style={{
@@ -155,13 +147,13 @@ export const ReportDocument = forwardRef<HTMLDivElement, { data: ReportDocumentD
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <NeuroMedicaMark size={44} />
+                <NeuroMedicaMark size={44} color={C.ink} />
                 <div>
                   <div style={{ fontSize: 21, fontWeight: 800, letterSpacing: -0.4, lineHeight: 1.1 }}>
-                    Neuro<span style={{ color: C.muted, fontWeight: 400 }}>Medica</span>
+                    NeuroMedica
                   </div>
                   <div style={{ fontSize: 9.5, color: C.muted, marginTop: 2 }}>
-                    AI-Assisted Clinical Decision Support
+                    AI-assisted, for clinician review
                   </div>
                 </div>
               </div>
@@ -176,27 +168,7 @@ export const ReportDocument = forwardRef<HTMLDivElement, { data: ReportDocumentD
                 <div>Generated: {fmt(data.createdAt)}</div>
               </div>
             </div>
-            {/* Clinic contact strip */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 14,
-                fontSize: 9,
-                color: C.faint,
-                borderTop: `1px solid ${C.hair}`,
-                borderBottom: `2px solid ${C.primary}`,
-                padding: "7px 0",
-              }}
-            >
-              <span>{CLINIC.address}</span>
-              <span>·</span>
-              <span>{CLINIC.phone}</span>
-              <span>·</span>
-              <span>{CLINIC.email}</span>
-              <span>·</span>
-              <span>{CLINIC.web}</span>
-            </div>
+            <div style={{ borderBottom: `2px solid ${C.primary}` }} />
 
             {/* Report title */}
             <div style={{ fontSize: 18, fontWeight: 800, color: C.ink, marginTop: 16 }}>{data.title}</div>
@@ -219,7 +191,6 @@ export const ReportDocument = forwardRef<HTMLDivElement, { data: ReportDocumentD
               }}
             >
               <Field label="Patient name" value={data.patient.name || "Unassigned"} />
-              <Field label="MRN" value={data.reportId} />
               <Field
                 label="Date of birth"
                 value={age ? `${fmtDate(data.patient.dob)} (${age})` : fmtDate(data.patient.dob)}
@@ -227,8 +198,7 @@ export const ReportDocument = forwardRef<HTMLDivElement, { data: ReportDocumentD
               <Field label="Sex" value={sex} />
               <Field label="Phone" value={data.patient.phone || "—"} />
               <Field label="Report date" value={fmtDate(data.createdAt)} />
-              <Field label="Referring physician" value={data.doctorName || "—"} />
-              <Field label="Status" value="Final" />
+              <Field label="Prepared by" value={data.doctorName || "—"} />
             </div>
           </div>
 
@@ -256,7 +226,7 @@ export const ReportDocument = forwardRef<HTMLDivElement, { data: ReportDocumentD
                       fontWeight: 700,
                       letterSpacing: 0.5,
                       color: C.primary,
-                      background: "#FEF0E8",
+                      background: "#FDEBE3",
                       borderRadius: 4,
                       padding: "2px 6px",
                       minWidth: 64,

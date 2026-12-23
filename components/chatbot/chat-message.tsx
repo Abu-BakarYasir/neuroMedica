@@ -120,7 +120,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
   return (
     <div className="flex gap-3 py-4 group">
       {/* Assistant avatar */}
-      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-neuro-primary to-neuro-primary-dark flex items-center justify-center">
+      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-neuro-primary flex items-center justify-center">
         <Sparkles className="w-3.5 h-3.5 text-white" />
       </div>
 
