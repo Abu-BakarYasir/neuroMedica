@@ -30,6 +30,7 @@ def _get_test_client():
     """Build a TestClient with auth dependency overridden."""
     from app.main import app
     from app.core.security import get_current_user
+    app.state.rag_service = None  # drop any mock shared by an earlier test
     app.dependency_overrides[get_current_user] = lambda: {"sub": "test-user-id"}
     return TestClient(app)
 

@@ -11,7 +11,7 @@ const BACKEND_FETCH_AGENT = new Agent({
   connectTimeout: 120_000,
 });
 
-export const maxDuration = 900;
+export const maxDuration = 300;
 
 export async function POST(request: NextRequest) {
   try {

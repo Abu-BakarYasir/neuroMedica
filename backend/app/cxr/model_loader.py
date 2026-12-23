@@ -12,6 +12,8 @@ import threading
 from pathlib import Path
 from typing import Any
 
+from app.core.onnx_runtime import get_session, onnx_enabled
+
 _logger = logging.getLogger(__name__)
 
 # Anchored at backend/ so it resolves both in dev (uvicorn from backend/) and
@@ -71,7 +73,10 @@ def get_model() -> Any:
 def warmup() -> None:
     """Force-load the model. Safe to call from FastAPI lifespan."""
     try:
-        get_model()
+        if onnx_enabled():
+            get_session("cxr_densenet.onnx")
+        else:
+            get_model()
     except FileNotFoundError as e:
         # Don't crash the app if the model is missing — the /api/cxr/analyze
         # route returns a clean 503 instead.

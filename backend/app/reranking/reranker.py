@@ -9,6 +9,7 @@ pairs directly, providing fine-grained relevance assessment.
 import logging
 from typing import Optional
 
+from app.core.onnx_runtime import OnnxCrossEncoder, onnx_enabled
 from app.retrieval.models import RetrievalResult
 from app.reranking.models import RerankResult, RerankResponse
 
@@ -38,12 +39,15 @@ class ColBERTReranker:
     def _load_model(self):
         """Lazy-load the cross-encoder model."""
         if self._model is None:
-            from sentence_transformers import CrossEncoder
             logger.info("Loading reranker model: %s", self.model_name)
-            self._model = CrossEncoder(
-                self.model_name,
-                max_length=self.max_length,
-            )
+            if onnx_enabled():
+                self._model = OnnxCrossEncoder(max_length=self.max_length)
+            else:
+                from sentence_transformers import CrossEncoder
+                self._model = CrossEncoder(
+                    self.model_name,
+                    max_length=self.max_length,
+                )
             logger.info("Reranker model loaded")
 
     def rerank(

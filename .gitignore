@@ -80,3 +80,6 @@ backend/models/*.packed.keras
 # Corpus-seeding run logs (generated)
 backend/seed_corpus*.log
 backend/dev-server.log
+
+# downloaded by backend/scripts/fetch_models.py
+backend/onnx_models/

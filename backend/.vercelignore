@@ -1,0 +1,8 @@
+# requirements.txt pulls in torch/tensorflow; Vercel installs pyproject.toml.
+requirements.txt
+Dockerfile
+railway.toml
+models
+tests
+.env*
+venv

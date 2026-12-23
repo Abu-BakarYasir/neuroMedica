@@ -22,6 +22,7 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image
 
+from app.core.onnx_runtime import onnx_enabled
 from app.cxr.labels import PATHOLOGIES
 from app.cxr.model_loader import get_model
 from app.cxr.predictor import _load_image  # reuse the exact decode path
@@ -31,8 +32,6 @@ from app.cxr.transforms import IMAGE_SIZE, get_eval_transforms
 # model and registers hooks on a shared module. Serialise to keep concurrent
 # requests from cross-contaminating each other's gradients/activations.
 _GRADCAM_LOCK = threading.Lock()
-
-_TRANSFORM = get_eval_transforms()
 
 # Blend weight for the heatmap over the grayscale radiograph.
 _OVERLAY_ALPHA = 0.45
@@ -57,13 +56,12 @@ def _jet_colormap(values: np.ndarray) -> np.ndarray:
     return (rgb * 255.0).astype(np.uint8)
 
 
-def generate(raw: bytes) -> GradCamResult:
-    """Decode the image, run Grad-CAM for the top pathology, return an overlay."""
+def _torch_grad_cam(image: Image.Image) -> tuple[int, float, np.ndarray]:
+    """Return (class index, probability, raw CAM) via autograd."""
     import torch  # noqa: WPS433 — keep torch off the hot path for unrelated routes
     import torch.nn.functional as F  # noqa: WPS433
 
-    image = _load_image(raw)
-    tensor = _TRANSFORM(image).unsqueeze(0)  # (1, 3, 320, 320)
+    tensor = get_eval_transforms()(image).unsqueeze(0)  # (1, 3, 320, 320)
 
     model = get_model()
 
@@ -107,6 +105,18 @@ def generate(raw: bytes) -> GradCamResult:
             align_corners=False,
         )[0, 0]
         cam_np = cam_up.detach().cpu().numpy().astype(np.float32)
+    return target_idx, target_prob, cam_np
+
+
+def generate(raw: bytes) -> GradCamResult:
+    """Decode the image, run Grad-CAM for the top pathology, return an overlay."""
+    image = _load_image(raw)
+    if onnx_enabled():
+        from app.cxr.onnx_backend import grad_cam  # noqa: WPS433
+
+        target_idx, target_prob, cam_np = grad_cam(image)
+    else:
+        target_idx, target_prob, cam_np = _torch_grad_cam(image)
 
     # Normalise to [0, 1] (guard a flat map so it collapses to zero, not NaN).
     cam_min, cam_max = float(cam_np.min()), float(cam_np.max())

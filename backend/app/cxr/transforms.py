@@ -9,7 +9,10 @@ keeping inference dependency-light (no OpenCV) and deterministic.
 
 from __future__ import annotations
 
-from torchvision import transforms
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from torchvision import transforms
 
 IMAGE_SIZE = 320
 
@@ -19,6 +22,8 @@ _IMAGENET_STD = [0.229, 0.224, 0.225]
 
 
 def get_eval_transforms(image_size: int = IMAGE_SIZE) -> transforms.Compose:
+    from torchvision import transforms  # noqa: WPS433 — absent on the ONNX runtime
+
     return transforms.Compose(
         [
             transforms.Resize((image_size, image_size)),

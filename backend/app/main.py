@@ -1,9 +1,11 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import logging
 from app.core.config import settings
+from app.core.onnx_runtime import onnx_enabled
+from app.core.security import get_current_user
 from app.api import chat, ingestion, retrieval, reranking, ecg, cxr, symptoms
 
 # Configure logging
@@ -59,9 +61,14 @@ app.add_middleware(
 
 # Include routers
 app.include_router(chat.router)
-app.include_router(ingestion.router)
-app.include_router(retrieval.router)
-app.include_router(reranking.router)
+# Ingestion writes to the vector store and the raw search routes run models, so
+# none of them may be open to anonymous callers. The serverless deployment has a
+# read-only index and no memory for these routes' own copies of it.
+if not onnx_enabled():
+    _signed_in = [Depends(get_current_user)]
+    app.include_router(ingestion.router, dependencies=_signed_in)
+    app.include_router(retrieval.router, dependencies=_signed_in)
+    app.include_router(reranking.router, dependencies=_signed_in)
 app.include_router(ecg.router)
 app.include_router(cxr.router)
 app.include_router(symptoms.router)

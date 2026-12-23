@@ -35,3 +35,8 @@ export function friendlyOAuthError(
   }
   return raw || `Could not sign in with ${provider}. Please try again.`;
 }
+
+/** Set to "true" once the Google provider is enabled in Supabase
+ *  (docs/GOOGLE_OAUTH_SETUP.md); until then the button would only error. */
+export const GOOGLE_LOGIN_ENABLED =
+  process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "true";
