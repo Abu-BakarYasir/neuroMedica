@@ -1,15 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
-import { Agent } from "undici";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_CHAT_API_URL || "http://localhost:8000";
-
-/** DenseNet inference can be slow on a cold start while the model loads. */
-const BACKEND_FETCH_AGENT = new Agent({
-  headersTimeout: 5 * 60 * 1000,
-  bodyTimeout: 5 * 60 * 1000,
-  connectTimeout: 60_000,
-});
 
 export const maxDuration = 300;
 
@@ -35,8 +27,7 @@ export async function POST(request: NextRequest) {
         Authorization: `Bearer ${session.access_token}`,
       },
       body: form,
-      dispatcher: BACKEND_FETCH_AGENT,
-    } as RequestInit & { dispatcher?: Agent });
+    });
 
     if (!response.ok) {
       const error = await response
