@@ -2,7 +2,9 @@
 requirements.txt
 Dockerfile
 railway.toml
-models
+# By extension: a bare "models" would also drop the app/models code.
+*.pth
+*.keras
 tests
 .env*
 venv

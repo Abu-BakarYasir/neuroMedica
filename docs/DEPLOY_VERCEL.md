@@ -30,7 +30,8 @@ new release archive, and update `URL` and `SHA256` in `fetch_models.py`.
 `ANTHROPIC_API_KEY`, `NEXT_PUBLIC_GOOGLE_LOGIN=true`.
 
 `neuromedica-api`: `MODEL_RUNTIME=onnx`, `QDRANT_LOCAL_PATH=onnx_models/corpus`,
-`PRELOAD_MODELS=false`, `MALLOC_ARENA_MAX=2` (keeps memory under the limit), `GROQ_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
+`PRELOAD_MODELS=false`, `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` (the package is about 1 GB),
+`MALLOC_ARENA_MAX=2` (keeps memory under the limit), `GROQ_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
 `ALLOWED_ORIGINS`, and optionally `ANTHROPIC_API_KEY`, `GROQ_MODELS`.
 
 ## Limits worth knowing
