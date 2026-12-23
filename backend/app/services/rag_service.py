@@ -10,6 +10,7 @@ import threading
 from typing import AsyncIterator, Optional
 
 from app.core.config import settings
+from app.core.onnx_runtime import release_free_memory
 from app.ingestion.embedder import PubMedBERTEmbedder
 from app.ingestion.pubmed_fetcher import PubMedFetcher
 from app.ingestion.chunker import DocumentChunker
@@ -141,6 +142,7 @@ class RAGService:
                     qdrant_api_key=settings.qdrant_api_key,
                     collection_name=settings.qdrant_collection,
                 )
+                release_free_memory()
             except Exception as e:
                 self._bm25_build_failed = True
                 logger.warning(

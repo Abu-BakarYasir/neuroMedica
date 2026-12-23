@@ -17,7 +17,7 @@ URL = (
     "https://github.com/Abu-BakarYasir/neuroMedica/releases/download/"
     "models-v1/neuromedica-models-v1.tar.gz"
 )
-SHA256 = "@@SHA@@"
+SHA256 = "874e7093f353eb8c1d7d8b8440106fa656d4c65a02d41fe12996804f93c23b0c"
 TARGET = Path(__file__).resolve().parents[1] / "onnx_models"
 
 

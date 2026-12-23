@@ -9,6 +9,7 @@ trained models through onnxruntime instead. The artifacts live in
 
 from __future__ import annotations
 
+import ctypes
 import os
 import threading
 from pathlib import Path
@@ -18,6 +19,7 @@ import numpy as np
 
 _BACKEND_ROOT = Path(__file__).resolve().parents[2]
 _LOCK = threading.Lock()
+_RERANK_LOCK = threading.Lock()
 _SESSIONS: dict[str, Any] = {}
 
 
@@ -28,6 +30,18 @@ def onnx_enabled() -> bool:
 def model_dir() -> Path:
     override = os.environ.get("ONNX_MODEL_DIR")
     return Path(override) if override else _BACKEND_ROOT / "onnx_models"
+
+
+def release_free_memory() -> None:
+    """Hand freed heap pages back to the OS (glibc keeps them by default).
+
+    Loading a model or the search index briefly needs about twice its final size;
+    without this that peak counts against the 2 GB limit forever.
+    """
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass  # not glibc
 
 
 def get_session(filename: str) -> Any:
@@ -42,9 +56,11 @@ def get_session(filename: str) -> Any:
             options = ort.SessionOptions()
             # Trades a little speed for much lower peak memory.
             options.enable_cpu_mem_arena = False
+            options.enable_mem_pattern = False
             _SESSIONS[filename] = ort.InferenceSession(
                 str(path), options, providers=["CPUExecutionProvider"]
             )
+            release_free_memory()
         return _SESSIONS[filename]
 
 
@@ -136,10 +152,12 @@ class OnnxCrossEncoder(_TextModel):
     ) -> np.ndarray:
         scores = np.zeros(len(pairs), dtype=np.float32)
         # Small batches keep peak memory inside the serverless limit.
-        for idx, logits, _ in self._batches(
-            [tuple(p) for p in pairs], min(batch_size, 4)
-        ):
-            scores[idx] = 1.0 / (1.0 + np.exp(-logits.reshape(-1)))
+        # One request at a time: concurrent scoring would multiply the peak.
+        with _RERANK_LOCK:
+            for idx, logits, _ in self._batches(
+                [tuple(p) for p in pairs], min(batch_size, 2)
+            ):
+                scores[idx] = 1.0 / (1.0 + np.exp(-logits.reshape(-1)))
         return scores
 
 
