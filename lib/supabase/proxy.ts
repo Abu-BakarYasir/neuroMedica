@@ -53,7 +53,7 @@ export async function updateSession(request: NextRequest) {
     if (!needsSignIn(request.nextUrl.pathname)) {
       // Neither public nor part of the workspace, so there is nothing to sign in to.
       url.pathname = "/404";
-      return NextResponse.rewrite(url);
+      return NextResponse.rewrite(url, { status: 404 });
     }
     url.pathname = "/auth/login";
     return NextResponse.redirect(url);
