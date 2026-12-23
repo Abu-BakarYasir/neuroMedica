@@ -1,6 +1,6 @@
 from pydantic_settings import BaseSettings
-from typing import Optional, List, Any, Dict
-from pydantic import computed_field, model_validator
+from typing import Optional, List
+from pydantic import AliasChoices, Field, computed_field
 
 
 class Settings(BaseSettings):
@@ -56,21 +56,13 @@ class Settings(BaseSettings):
     # Railway sets this automatically for public services
     railway_public_domain: Optional[str] = None
 
-    # CORS - stored as string in env file
-    allowed_origins_str: str = "http://localhost:3000,http://localhost:3001"
-    
-    @model_validator(mode='before')
-    @classmethod
-    def parse_allowed_origins(cls, data: Any) -> Any:
-        """Convert ALLOWED_ORIGINS env var to allowed_origins_str before validation."""
-        if isinstance(data, dict):
-            # Handle both ALLOWED_ORIGINS and allowed_origins_str
-            if 'ALLOWED_ORIGINS' in data and 'allowed_origins_str' not in data:
-                data['allowed_origins_str'] = data.pop('ALLOWED_ORIGINS')
-            elif 'allowed_origins' in data and 'allowed_origins_str' not in data:
-                data['allowed_origins_str'] = data.pop('allowed_origins')
-        return data
-    
+    # CORS: comma-separated. The alias makes a real ALLOWED_ORIGINS environment
+    # variable work, not only one from the .env file.
+    allowed_origins_str: str = Field(
+        default="http://localhost:3000,http://localhost:3001",
+        validation_alias=AliasChoices("ALLOWED_ORIGINS", "allowed_origins_str"),
+    )
+
     @computed_field
     @property
     def allowed_origins(self) -> List[str]:
