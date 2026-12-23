@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import shutil
+import tempfile
 from typing import Optional
 
 from qdrant_client import QdrantClient
@@ -10,6 +12,22 @@ from qdrant_client import QdrantClient
 # Singleton client instance — avoids recreating connections per request
 _qdrant_client: Optional[QdrantClient] = None
 _qdrant_key: Optional[tuple] = None
+
+
+def _writable(path: str) -> str:
+    """Embedded Qdrant needs to create a lock file, so on a read-only deployment
+    (Vercel mounts the bundle read-only) work from a copy in the temp directory."""
+    if os.access(path, os.W_OK):
+        return path
+    copy = os.path.join(tempfile.gettempdir(), "qdrant_local")
+    if not os.path.isdir(copy):
+        staging = tempfile.mkdtemp(prefix="qdrant_")
+        # copyfile, not copy2: the bundle's read-only modes must not carry over.
+        shutil.copytree(path, staging, copy_function=shutil.copyfile, dirs_exist_ok=True)
+        for folder, _, _ in os.walk(staging):
+            os.chmod(folder, 0o700)
+        os.rename(staging, copy)
+    return copy
 
 
 def make_qdrant_client(
@@ -30,7 +48,7 @@ def make_qdrant_client(
     # is unavailable. The URL/api_key are ignored in this mode.
     local_path = os.environ.get("QDRANT_LOCAL_PATH", "").strip()
     if local_path:
-        return QdrantClient(path=local_path)
+        return QdrantClient(path=_writable(local_path))
 
     prefer_grpc = False
     env_grpc = os.environ.get("QDRANT_PREFER_GRPC", "").strip().lower()

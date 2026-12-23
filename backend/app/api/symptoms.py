@@ -29,12 +29,9 @@ def _sse(event: dict) -> bytes:
 def _get_rag(http_request: Request):
     """Reuse the preloaded RAGService singleton; lazily build one if missing
     (mirrors the chat route)."""
-    rag = getattr(http_request.app.state, "rag_service", None)
-    if rag is None:
-        from app.services.rag_service import RAGService
+    from app.services.rag_service import get_shared_rag_service
 
-        rag = RAGService()
-    return rag
+    return get_shared_rag_service(http_request.app)
 
 
 @router.post("/explore", response_model=SymptomExploreResponse)

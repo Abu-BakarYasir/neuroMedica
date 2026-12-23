@@ -1,3 +1,4 @@
+import { fitUpload } from "@/lib/upload/shrink-image";
 import type { CxrAnalysisResponse, CxrGradCamResponse } from "./types";
 
 async function readError(res: Response): Promise<string> {
@@ -12,7 +13,7 @@ async function readError(res: Response): Promise<string> {
 
 export async function analyzeXray(file: File): Promise<CxrAnalysisResponse> {
   const form = new FormData();
-  form.append("file", file);
+  form.append("file", await fitUpload(file));
   const res = await fetch("/api/cxr/analyze", {
     method: "POST",
     body: form,
@@ -24,7 +25,7 @@ export async function analyzeXray(file: File): Promise<CxrAnalysisResponse> {
 /** Fetch the Grad-CAM explainability overlay for an uploaded radiograph. */
 export async function gradcamXray(file: File): Promise<CxrGradCamResponse> {
   const form = new FormData();
-  form.append("file", file);
+  form.append("file", await fitUpload(file));
   const res = await fetch("/api/cxr/gradcam", {
     method: "POST",
     body: form,

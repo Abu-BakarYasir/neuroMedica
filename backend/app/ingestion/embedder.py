@@ -4,6 +4,7 @@ import logging
 from collections import OrderedDict
 from typing import Optional
 
+from app.core.onnx_runtime import OnnxSentenceEncoder, onnx_enabled
 from app.ingestion.models import DocumentChunk, EmbeddedChunk
 
 logger = logging.getLogger(__name__)
@@ -29,9 +30,12 @@ class PubMedBERTEmbedder:
     def _load_model(self):
         """Lazy-load the sentence-transformers model."""
         if self._model is None:
-            from sentence_transformers import SentenceTransformer
             logger.info("Loading embedding model: %s", self.model_name)
-            self._model = SentenceTransformer(self.model_name)
+            if onnx_enabled():
+                self._model = OnnxSentenceEncoder()
+            else:
+                from sentence_transformers import SentenceTransformer
+                self._model = SentenceTransformer(self.model_name)
             logger.info(
                 "Model loaded. Embedding dimension: %d",
                 self._model.get_sentence_embedding_dimension(),

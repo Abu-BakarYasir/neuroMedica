@@ -6,6 +6,7 @@ and integrates with the existing chat API.
 
 import asyncio
 import logging
+import threading
 from typing import AsyncIterator, Optional
 
 from app.core.config import settings
@@ -25,7 +26,10 @@ from app.retrieval.query_classifier import (
 )
 from app.retrieval.mesh_resolver import MeSHResolver, extract_medical_terms
 from app.reranking.reranker import ColBERTReranker
-from app.evaluation.crag_evaluator import CRAGEvaluator
+from app.evaluation.crag_evaluator import (
+    LOW_CONFIDENCE_THRESHOLD,
+    CRAGEvaluator,
+)
 from app.generation.models import GenerationResult
 from app.knowledge_graph.neo4j_client import Neo4jClient
 
@@ -49,6 +53,25 @@ def _build_generator():
             api_key=settings.groq_api_key,
             max_tokens=settings.claude_max_tokens,
         )
+
+
+_shared_lock = threading.Lock()
+
+
+def get_shared_rag_service(app) -> "RAGService":
+    """Return the process-wide RAGService, building it on first use.
+
+    With PRELOAD_MODELS=false nothing is created at startup; without this every
+    request would reload the models and rebuild the BM25 index.
+    """
+    rag = getattr(app.state, "rag_service", None)
+    if rag is None:
+        with _shared_lock:
+            rag = getattr(app.state, "rag_service", None)
+            if rag is None:
+                rag = RAGService()
+                app.state.rag_service = rag
+    return rag
 
 
 class RAGService:
@@ -221,12 +244,13 @@ class RAGService:
             live_chunks = await self._live_pubmed_fallback(
                 question, intent=intent, mesh_term=mesh_term, top_k=top_k
             )
-            if live_chunks:
-                confidence = "medium"
-                context_chunks = live_chunks
-            else:
-                confidence = "insufficient"
-                context_chunks = []
+            # A symptom list rarely matches PubMed's search syntax, so a failed
+            # live search must not discard indexed articles that are relevant.
+            context_chunks = live_chunks or [
+                c for c in reranked.results
+                if c.rerank_score >= LOW_CONFIDENCE_THRESHOLD
+            ]
+            confidence = "medium" if context_chunks else "insufficient"
         elif crag_result.action_taken == "refine":
             confidence = "medium"
             if crag_result.refinement_queries:

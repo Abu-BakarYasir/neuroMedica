@@ -159,6 +159,32 @@ class TestRAGServiceQuery:
         assert call_kwargs.kwargs["confidence"] == "insufficient"
 
     @pytest.mark.asyncio
+    async def test_failed_live_search_keeps_relevant_indexed_articles(self):
+        """A live search that finds nothing must not discard relevant local hits."""
+        service = _stub_rag_service()
+        relevant, weak = _make_rerank_result("c1", 0.58), _make_rerank_result("c2", 0.05)
+        service._reranker.rerank.return_value = RerankResponse(
+            query="test", results=[relevant, weak],
+            model="test", candidates_received=2, candidates_returned=2,
+        )
+        crag = CRAGResult(
+            query="test", original_query="test", action_taken="fallback",
+            accepted_chunks=[], avg_confidence=0.2,
+        )
+        with (
+            patch("app.services.rag_service.HybridRetriever"),
+            patch.object(service._crag, "evaluate", return_value=crag),
+            patch.object(
+                service, "_live_pubmed_fallback",
+                new_callable=AsyncMock, return_value=[],
+            ),
+        ):
+            chunks, confidence, _ = await service._retrieve_context("headache")
+
+        assert chunks == [relevant]
+        assert confidence == "medium"
+
+    @pytest.mark.asyncio
     async def test_query_fallback_action_pubmed_succeeds(self):
         """When CRAG says 'fallback' but live PubMed finds results, should generate with those."""
         service = _stub_rag_service()

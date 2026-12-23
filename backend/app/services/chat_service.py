@@ -3,6 +3,7 @@ from typing import AsyncIterator, List, Optional
 import uuid
 import logging
 from app.core.config import settings
+from app.generation.groq_chat import create_completion, stream_text
 from app.models.chat import Message
 
 logger = logging.getLogger(__name__)
@@ -10,8 +11,8 @@ logger = logging.getLogger(__name__)
 
 class ChatService:
     def __init__(self):
-        self.client = Groq(api_key=settings.groq_api_key)
-        self.model = "llama-3.3-70b-versatile"  # Groq model
+        # No SDK retries: a rate-limited model falls through to the next one.
+        self.client = Groq(api_key=settings.groq_api_key, max_retries=0)
     
     def generate_conversation_id(self) -> str:
         """Generate a unique conversation ID."""
@@ -79,13 +80,13 @@ Guidelines:
 """
             
             # Call Groq API
-            response = self.client.chat.completions.create(
-                model=self.model,
+            response = create_completion(
+                self.client,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     *formatted_messages
                 ],
-                max_tokens=1024,
+                max_tokens=2048,  # includes the model's reasoning tokens
                 temperature=0.7,
             )
             
@@ -135,29 +136,22 @@ Guidelines:
         # Groq SDK is sync; calling stream=True returns a sync iterator.
         # Iterate it from async by checking each chunk inline (chunks arrive
         # quickly enough that this is acceptable here).
-        stream = self.client.chat.completions.create(
-            model=self.model,
+        for delta in stream_text(
+            self.client,
             messages=[
                 {"role": "system", "content": system_prompt},
                 *formatted_messages,
             ],
-            max_tokens=1024,
+            max_tokens=2048,  # includes the model's reasoning tokens
             temperature=0.7,
-            stream=True,
-        )
-        for chunk in stream:
-            try:
-                delta = chunk.choices[0].delta.content
-            except (IndexError, AttributeError):
-                delta = None
-            if delta:
-                yield delta
+        ):
+            yield delta
 
     def generate_title(self, message: str) -> str:
         """Generate a short conversation title from the first user message."""
         try:
-            response = self.client.chat.completions.create(
-                model=self.model,
+            response = create_completion(
+                self.client,
                 messages=[
                     {
                         "role": "system",
@@ -169,7 +163,7 @@ Guidelines:
                     },
                     {"role": "user", "content": message},
                 ],
-                max_tokens=20,
+                max_tokens=200,  # leaves room for reasoning tokens
                 temperature=0.5,
             )
 

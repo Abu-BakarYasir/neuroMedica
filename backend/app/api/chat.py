@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+import asyncio
 import httpx
 import json
 from app.models.chat import ChatRequest, ChatResponse, CitationItem, ErrorResponse, Message
@@ -106,7 +107,9 @@ async def send_message(
 
         # RAG mode: full retrieval -> rerank -> CRAG -> generate (Claude or Groq)
         if request.use_rag:
-            rag = http_request.app.state.rag_service
+            from app.services.rag_service import get_shared_rag_service
+
+            rag = get_shared_rag_service(http_request.app)
             return await _handle_rag_query(request.message, conversation_id, history, rag)
 
         # Standard mode: Groq chat
@@ -196,7 +199,6 @@ async def stream_message(
             )
 
     use_rag = request.use_rag
-    rag = http_request.app.state.rag_service if use_rag else None
     message = request.message
 
     async def event_source() -> AsyncIterator[bytes]:
@@ -204,16 +206,15 @@ async def stream_message(
         yield _sse({"type": "meta", "conversation_id": conversation_id})
         try:
             if use_rag:
-                local_rag = rag
-                if local_rag is None:
-                    from app.services.rag_service import RAGService
-                    local_rag = RAGService()
+                from app.services.rag_service import get_shared_rag_service
+
+                rag = await asyncio.to_thread(get_shared_rag_service, http_request.app)
                 conv_history = [
                     {"role": m.role, "content": m.content}
                     for m in history
                     if m.role in ("user", "assistant")
                 ]
-                async for event in local_rag.query_stream(
+                async for event in rag.query_stream(
                     question=message, conversation_history=conv_history,
                 ):
                     yield _sse(event)
@@ -247,17 +248,9 @@ async def _handle_rag_query(
     message: str,
     conversation_id: str,
     history: list[Message],
-    rag=None,
+    rag,
 ) -> ChatResponse:
-    """Handle a RAG-enhanced query through the full pipeline.
-
-    Reuses the singleton RAGService stored on app.state when available;
-    falls back to a per-request instance when preload is disabled.
-    """
-    if rag is None:
-        from app.services.rag_service import RAGService
-        rag = RAGService()
-
+    """Handle a RAG-enhanced query through the full pipeline."""
     # Convert chat history to Claude format
     conv_history = [
         {"role": msg.role, "content": msg.content}

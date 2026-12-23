@@ -13,7 +13,10 @@ import {
   getRememberedEmail,
   setRememberedEmail,
 } from "@/lib/auth/remember-me";
-import { friendlyOAuthError } from "@/lib/auth/oauth-error";
+import {
+  friendlyOAuthError,
+  GOOGLE_LOGIN_ENABLED,
+} from "@/lib/auth/oauth-error";
 import { NeuroMedicaMark } from "@/components/neuromedica-logo";
 
 export function LoginForm({
@@ -101,27 +104,31 @@ export function LoginForm({
         <form onSubmit={handleLogin} className="flex flex-col gap-[22px] items-center w-[300px]">
           <div className="flex flex-col gap-6 items-start w-full">
             <div className="flex flex-col gap-6 items-start w-full">
-              {/* Google Sign In Button */}
-              <button
-                type="button"
-                onClick={handleGoogleLogin}
-                disabled={isLoading}
-                className="h-[40px] w-full rounded-[10px] border border-[#EDEDED] dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-elevated))] flex items-center justify-center gap-2 shadow-[0px_3px_16px_0px_rgba(30,37,75,0.02),0px_2px_2px_0px_rgba(30,37,75,0.01)] dark:shadow-none hover:bg-gray-50 dark:hover:bg-white/10 transition-colors disabled:opacity-50"
-              >
-                <GoogleIcon className="w-4 h-4" />
-                <span className="text-sm font-normal text-[#212121] dark:text-neutral-200">
-                  Sign in with Google
-                </span>
-              </button>
+              {GOOGLE_LOGIN_ENABLED && (
+                <>
+                  {/* Google Sign In Button */}
+                  <button
+                    type="button"
+                    onClick={handleGoogleLogin}
+                    disabled={isLoading}
+                    className="h-[40px] w-full rounded-[10px] border border-[#EDEDED] dark:border-white/10 bg-white dark:bg-[hsl(var(--surface-elevated))] flex items-center justify-center gap-2 shadow-[0px_3px_16px_0px_rgba(30,37,75,0.02),0px_2px_2px_0px_rgba(30,37,75,0.01)] dark:shadow-none hover:bg-gray-50 dark:hover:bg-white/10 transition-colors disabled:opacity-50"
+                  >
+                    <GoogleIcon className="w-4 h-4" />
+                    <span className="text-sm font-normal text-[#212121] dark:text-neutral-200">
+                      Sign in with Google
+                    </span>
+                  </button>
 
-              {/* Divider */}
-              <div className="flex items-center gap-3 w-full">
-                <span className="h-px flex-1 bg-[rgba(107,108,110,0.15)] dark:bg-white/10" />
-                <span className="text-xs font-medium text-[#212121] dark:text-neutral-400 lowercase">
-                  or
-                </span>
-                <span className="h-px flex-1 bg-[rgba(107,108,110,0.15)] dark:bg-white/10" />
-              </div>
+                  {/* Divider */}
+                  <div className="flex items-center gap-3 w-full">
+                    <span className="h-px flex-1 bg-[rgba(107,108,110,0.15)] dark:bg-white/10" />
+                    <span className="text-xs font-medium text-[#212121] dark:text-neutral-400 lowercase">
+                      or
+                    </span>
+                    <span className="h-px flex-1 bg-[rgba(107,108,110,0.15)] dark:bg-white/10" />
+                  </div>
+                </>
+              )}
 
               {/* Form Fields */}
               <div className="flex flex-col gap-4 items-start w-full">

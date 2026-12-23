@@ -1,3 +1,4 @@
+import { fitUpload, MAX_UPLOAD_BYTES } from "@/lib/upload/shrink-image";
 import type { EcgDiagnosisResponse } from "./types";
 
 export interface AnalyzeOptions {
@@ -26,7 +27,11 @@ export async function analyzeFiles(
   options: AnalyzeOptions = {},
 ): Promise<EcgDiagnosisResponse> {
   const form = new FormData();
-  for (const file of files) form.append("files", file);
+  const uploads = await Promise.all(files.map(fitUpload));
+  if (uploads.reduce((sum, f) => sum + f.size, 0) > MAX_UPLOAD_BYTES) {
+    throw new Error("These files are too large to upload together. The limit is 4 MB.");
+  }
+  for (const file of uploads) form.append("files", file);
   if (options.samplingRateHz) {
     form.append("sampling_rate_hz", String(options.samplingRateHz));
   }

@@ -21,6 +21,8 @@ from typing import Any
 
 import numpy as np
 
+from app.core.onnx_runtime import OnnxEcgModel, onnx_enabled
+
 _logger = logging.getLogger(__name__)
 
 # backend/app/ecg/ptbxl/model_loader.py -> parents[3] == backend/
@@ -81,6 +83,9 @@ def get_model() -> Any:
         return _MODEL
     with _LOCK:
         if _MODEL is not None:
+            return _MODEL
+        if onnx_enabled():
+            _MODEL = OnnxEcgModel()
             return _MODEL
         path = model_path()
         if not path.is_file():

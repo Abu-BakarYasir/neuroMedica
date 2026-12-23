@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image
 
+from app.core.onnx_runtime import onnx_enabled
 from app.cxr.labels import PATHOLOGIES
 from app.cxr.model_loader import get_model
 from app.cxr.transforms import get_eval_transforms
@@ -22,8 +23,6 @@ POSITIVE_THRESHOLD = 0.5
 # 16-bit PNGs; PIL's direct ``.convert("RGB")`` saturates every value > 255 to
 # white, destroying contrast — so we min-max rescale these to 8-bit first.
 _HIGH_BIT_MODES = frozenset({"I", "I;16", "I;16B", "I;16L", "I;16N", "F"})
-
-_TRANSFORM = get_eval_transforms()
 
 
 class CxrImageError(ValueError):
@@ -79,16 +78,20 @@ def _load_image(raw: bytes) -> Image.Image:
 
 def predict(raw: bytes) -> CxrPrediction:
     """Decode image bytes, run the model, and build the API payload shape."""
-    import torch  # noqa: WPS433 — local import keeps torch off the hot path
-
     image = _load_image(raw)
-    tensor = _TRANSFORM(image).unsqueeze(0)  # (1, 3, 320, 320)
+    if onnx_enabled():
+        from app.cxr.onnx_backend import predict_probabilities  # noqa: WPS433
 
-    model = get_model()
-    with torch.no_grad():
-        out = model(tensor)
-        probs = torch.sigmoid(out["multilabel_logits"])[0].tolist()
-        abnormal = float(torch.sigmoid(out["binary_logits"]).item())
+        probs, abnormal = predict_probabilities(image)
+    else:
+        import torch  # noqa: WPS433 — local import keeps torch off the hot path
+
+        tensor = get_eval_transforms()(image).unsqueeze(0)  # (1, 3, 320, 320)
+        model = get_model()
+        with torch.no_grad():
+            out = model(tensor)
+            probs = torch.sigmoid(out["multilabel_logits"])[0].tolist()
+            abnormal = float(torch.sigmoid(out["binary_logits"]).item())
 
     findings = [
         PathologyPrediction(

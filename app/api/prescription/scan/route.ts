@@ -7,7 +7,7 @@ export const maxDuration = 60;
 const GROQ_API_KEY = process.env.GROQ_API_KEY || "";
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || "";
 // Groq's free multimodal model — primary OCR path.
-const GROQ_VISION_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct";
+const GROQ_VISION_MODEL = "qwen/qwen3.8-27b";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 // Claude vision — fallback when Groq is unavailable or fails.
 const CLAUDE_MODEL = "claude-opus-4-8";
